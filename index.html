@@ -113,6 +113,7 @@ input[type=text]{font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Se
 .clash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .clash .reply{min-height:150px;font-size:17px}
 .note{font-size:14px;color:var(--muted)}
+.nosave{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:8px 0 0;min-height:44px}.nosave input{width:22px;height:22px;margin:0}
 .handoff{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
 .handoff .who{font-size:clamp(40px,12vw,64px)}
 .rules li{margin-bottom:8px}
@@ -258,7 +259,7 @@ function compose(chat, texts){
   return esc(chat).replace(/___/g,(m,off)=>{const t=texts[i++]||"___";const start=off===0||/[.:?!]\s*$/.test(chat.slice(0,off))&&!/:\s*$/.test(chat.slice(0,off));return '<b class="fill">'+esc(fit(t,start))+'</b>'});
 }
 const plain=(chat,texts)=>{let i=0;return String(chat).replace(/___/g,()=>texts[Math.min(i++,texts.length-1)]||"___")};
-const TESTNOTE=`<div class="panel test testnote"><b>Tonight we’re testing.</b> You’ve got 2 blank cards: write your own Reply, and if it wins, it counts. Hold any card that makes you laugh, even the question, even if you never play it. Hold it again to take the laugh back. It won’t change the score.</div>`;
+const TESTNOTE=`<div class="panel test testnote"><b>Tonight we’re testing.</b> You’ve got 2 blank cards: write your own Reply, and if it wins, it counts. Hold any card that makes you laugh, even the question, even if you never play it. Hold it again to take the laugh back. It won’t change the score. At the end the host’s phone sends tonight’s cards and laughs to Nick’s sheet, with no names. Tick Don’t save on a card you write to keep it out.</div>`;
 const markLk=(el,on)=>{if(!el)return;const x=el.querySelector(".lk");if(on&&!x)el.insertAdjacentHTML("beforeend",LK);if(!on&&x)x.remove()};
 const LK=`<span class="lk" aria-label="You laughed at this">😂</span>`;
 /* Hold to laugh: press and hold a card ~400ms. The click that follows a hold is
@@ -387,7 +388,7 @@ function vRules(){
   <li>The Selector reads every Reply in the blank and picks the best one. That player gets a <b>Big Up</b>.</li>
   <li>Selector moves left. Most Big Ups after everyone has been Selector (once or twice) wins.</li></ol>
   <p><b>Pull Up:</b> once a game, swap a dead Reply for a fresh one before you play.</p>
-  <p><b>Blank cards:</b> you start with 2. Write your own Reply, ten words max. If it wins, it counts.</p><p><b>Question round:</b> once a game the Selector writes the question instead of drawing one. Everyone answers it.</p>
+  <p><b>Blank cards:</b> you start with 2. Write your own Reply, ten words max. If it wins, it counts. Written cards save to Nick’s sheet with no names, unless you tick Don’t save.</p><p><b>Question round:</b> once a game the Selector writes the question instead of drawing one. Everyone answers it.</p>
   <p><b>Double Up:</b> two blanks, play two Replies in order.</p>
   <p><b>Everybody Chat:</b> no Selector. Everyone plays, then everyone points at their favourite on three.</p>
   <p><b>Table laughed:</b> on one phone, if the whole table loses it at an answer, hold the card. No points, it just marks the card as a keeper.</p>
@@ -401,7 +402,7 @@ function vWrite(){
   return `${top(progress())}<div class="stage" style="justify-content:flex-start">
   <div><div class="note">Your turn to write the question</div><div class="who">${esc(S.players[R.selector].name)}</div></div>
   <textarea id="wq" rows="3" maxlength="140" placeholder="Write a Chat card. Put ___ where the answer goes." aria-label="Your question">${esc(ui.wq||"")}</textarea>
-  <p class="note">Leave one blank: ___. Everyone answers it with their Replies. It goes in tonight’s recap for Nick.</p></div>
+  <p class="note">Leave one blank: ___. Everyone answers it with their Replies. It goes in tonight’s recap and saves to Nick’s sheet, with no names.</p><label class="nosave"><input type="checkbox" id="wns" ${ui.wns?"checked":""}> Don’t save my card to Nick’s sheet</label></div>
   <div class="bar"><button class="btn ghost small" id="wdraw">Draw a card instead</button><button class="btn" id="wuse" ${(ui.wq||"").trim()?"":"disabled"}>Use my question</button></div>`;
 }
 function vRead(){
@@ -431,7 +432,7 @@ function vHand(){
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${(S.qliked&&S.qliked[R.chat]||[]).length?LK:""}</div><button class="sronly" data-mf-q aria-label="Mark funny: the question">Mark funny</button>
   ${S.round===0?TESTNOTE:""}<div class="note">${ui.swap?"Tap the card you want to swap.":R.need>1?`Pick ${R.need} in order.`:"Tap a Reply. Swipe for more."} Hold any card that makes you laugh.</div>
   <div class="hand deal ${ui.swap?"swap":""}">${a.hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===DUPPY?"duppy":""} ${k>-1?"sel":""}" data-card="${i}" style="animation-delay:${i*45}ms">${c===DUPPY?"Blank card. Write your own Reply, ten words max.":esc(c)}<span class="tag">${c===DUPPY?"Blank":"Reply"}</span>${k>-1&&R.need>1?`<span class="num">${k+1}</span>`:""}${c!==DUPPY&&(S.liked[c]||[]).includes(a.name)?LK:""}</button>`;return c===DUPPY?card:`<div class="hc">${card}<button class="sronly" data-mf-hand="${i}" aria-label="Mark funny: ${esc(c)}">Mark funny</button></div>`}).join("")}</div>
-  ${hasDuppy?`<input type="text" id="duppy" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.duppy)}" aria-label="Your own Reply">`:""}
+  ${hasDuppy?`<input type="text" id="duppy" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.duppy)}" aria-label="Your own Reply"><label class="nosave"><input type="checkbox" id="dns" ${ui.dns?"checked":""}> Don’t save my card to Nick’s sheet</label>`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="pull" ${a.pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${a.pull?"":" used"}`}</button><button class="btn" id="play" ${ready?"":"disabled"}>Play it</button></div>`;
 }
@@ -465,6 +466,59 @@ function standings(){
   const hi = list[0].score;
   return `<div class="score">${list.map(p=>`<div class="${p.score===hi&&hi>0?"lead":""}"><span>${esc(p.name)}</span><span>${p.score}</span></div>`).join("")}</div>`;
 }
+
+// Cards ticked Don't save: kept off the sheet and out of Copy notes, wherever their words show up
+function nsMatch(rc){
+  const ws=(rc.wr||[]).filter(x=>x.ns),as=ws.filter(x=>x.k==="a").map(x=>String(x.t||"").trim()).filter(Boolean);
+  const qs=ws.filter(x=>x.k==="q").map(x=>new RegExp(String(x.t).split("___").map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("[\\s\\S]*?")));
+  return t=>{t=String(t);return as.some(a=>t.includes(a))||qs.some(r=>r.test(t))};
+}
+function cleanRc(rc){
+  const s=nsMatch(rc);
+  return Object.assign({},rc,{w:(rc.w||[]).filter(x=>!s(x)),l:(rc.l||[]).filter(([x])=>!s(x)),q:(rc.q||[]).filter(([x])=>!s(x)),n:(rc.n||[]).filter(([x])=>!s(x)),wr:(rc.wr||[]).filter(x=>!x.ns)});
+}
+// Auto-save: at game end, one row per card goes to Nick's Google Form, which feeds the results Sheet. No player names.
+const SAVE={url:"https://docs.google.com/forms/d/e/1FAIpQLScrcv2Q52wA6w-tH1BHo_qdKeDznlrzcRcF9toEfe7ecM1oPg/formResponse",f:{game_id:"entry.1933327578",date:"entry.712027458",mode:"entry.537488851",deck_set:"entry.23023612",card_text:"entry.1755071479",card_type:"entry.426136676",wins:"entry.504250974",laughs:"entry.1259115589",status:"entry.1558807307"}};
+let saveMsg="",saveJob=null;
+const heatLabel=h=>h==="dark"?"After Dark only":"Full deck";
+const gameId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function stamp(){const d=new Date(),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes())}
+function saveRows(rc,meta){
+  rc=cleanRc(rc);
+  const id=gameId(),date=stamp(),rows=[],by={};
+  const base={game_id:id,date,mode:meta.mode,deck_set:meta.deck};
+  const add=(text,type,status)=>{const k=type+"|"+status+"|"+text;return by[k]||(by[k]=rows[rows.push(Object.assign({card_text:text,card_type:type,status,wins:0,laughs:0},base))-1])};
+  rows.push(Object.assign({card_text:meta.summary,card_type:"game",status:"summary",wins:0,laughs:0},base));
+  (rc.w||[]).forEach(t=>add(t,"answer","played").wins++);
+  (rc.l||[]).forEach(([t,n])=>add(t,"answer","played").laughs+=n);
+  (rc.q||[]).forEach(([t,n])=>add(t,"question","laughed at").laughs+=n);
+  (rc.n||[]).forEach(([t,n])=>add(t,"answer","liked in hand").laughs+=n);
+  (rc.wr||[]).filter(x=>!x.ns).forEach(x=>{const r=add(x.k==="q"?x.t:(x.full||x.t),"written",x.k==="q"?"written question":"written answer");if(x.won)r.wins++;r.laughs+=x.l|0});
+  return rows;
+}
+function setSaveMsg(t){saveMsg=t;const n=document.getElementById("saved");if(n)n.textContent=t}
+async function postRows(rows){
+  if(!SAVE.url||typeof fetch!=="function")return "off";
+  let bad=0;
+  for(let i=0;i<rows.length;i+=4){
+    const out=await Promise.all(rows.slice(i,i+4).map(r=>fetch(SAVE.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:Object.keys(SAVE.f).map(k=>encodeURIComponent(SAVE.f[k])+"="+encodeURIComponent(String(r[k]==null?"":r[k]))).join("&")}).then(()=>0,()=>1)));
+    bad+=out.reduce((a,b)=>a+b,0);
+  }
+  return bad?"fail":"ok";
+}
+function scheduleSave(get,meta,wait){
+  if(saveJob)return;
+  saveJob={get,meta,t:setTimeout(()=>flushSave(),wait==null?20000:wait)};
+}
+function cancelSave(){if(saveJob){clearTimeout(saveJob.t);saveJob=null}}
+function flushSave(){
+  if(!saveJob)return Promise.resolve();
+  const j=saveJob;clearTimeout(j.t);saveJob=null;
+  let rows;try{rows=saveRows(j.get(),j.meta)}catch(e){setSaveMsg("Couldn't save this game. Tap Copy notes instead.");return Promise.resolve("fail")}
+  setSaveMsg("Saving this game to Nick's sheet…");
+  return postRows(rows).then(r=>{setSaveMsg(r==="ok"?"Sent to Nick's sheet. The game can't confirm it landed, so Copy notes stays here as a backup.":r==="off"?"":"Couldn't save this game. Tap Copy notes instead.");return r});
+}
 function oneRecap(){
   const won=S.log.map(l=>plain(l.chat,l.t||[l.reply||"(written)"]));
   const laughs=[].concat(...S.log.map(l=>(l.ct||[]).map(t=>plain(l.chat,t))));
@@ -478,9 +532,10 @@ function recapHTML(rc,onePhone){
   ${sec("Got laughs",onePhone?"Nobody held an answer.":"Nobody held a Reply.",rc.l.map(([x,n])=>`<div class="mini">${esc(x)}${onePhone?"":`<small>${n} ${n===1?"laugh":"laughs"}</small>`}</div>`))}
   ${sec("Question laughs","Nobody laughed at a question.",(rc.q||[]).map(([x,n])=>`<div class="mini c">${esc(x)}<small>${n} ${n===1?"laugh":"laughs"}</small></div>`))}
   ${sec("Liked but never played","No hand likes left over.",rc.n.map(([x,n])=>`<div class="mini">${esc(x)}<small>${n} ${n===1?"person":"people"} tapped 😂</small></div>`))}
-  ${sec("Written tonight","Nobody wrote a card this game.",(rc.wr||[]).map(x=>`<div class="mini ${x.k==="q"?"c":""}">${esc(x.k==="q"?x.t:(x.full||x.t))}<small>${x.k==="q"?"Question":"Answer"}${x.won?" · won ✓":""}${x.l?` · ${x.l} 😂`:""}</small></div>`))}</div>`;
+  ${sec("Written tonight","Nobody wrote a card this game.",(rc.wr||[]).map(x=>`<div class="mini ${x.k==="q"?"c":""}">${esc(x.k==="q"?x.t:(x.full||x.t))}<small>${x.k==="q"?"Question":"Answer"}${x.won?" · won ✓":""}${x.l?` · ${x.l} 😂`:""}${x.ns?" · not saved":""}</small></div>`))}</div>`;
 }
 function recapLines(rc){
+  rc=cleanRc(rc);
   return ["","Won:"].concat(rc.w.map(x=>"- "+x),["","Got laughs:"],rc.l.map(([x,n])=>"- "+x+(n>1?" ("+n+" laughs)":"")),["","Question laughs:"],(rc.q||[]).map(([x,n])=>"- "+x+(n>1?" ("+n+" laughs)":"")),["","Liked but never played:"],rc.n.map(([x,n])=>"- ["+tier(x)+"] "+x+" ("+n+")"),["","Written tonight:"],(rc.wr||[]).map(x=>"- ["+(x.k==="q"?"Question":"Answer")+"] "+x.t+(x.k==="a"&&x.full?"  (as played: "+x.full+")":"")+(x.won?" (won)":"")+(x.l?" ("+x.l+" laughs)":"")));
 }
 function vEnd(){
@@ -493,7 +548,7 @@ function vEnd(){
   <h2>Playtest recap</h2>${recapHTML(oneRecap(),true)}
   <h2>Help tune the deck</h2><p class="note">Big up the cards that hit, bun the ones that died. Saved on this phone, then copy it to Nick.</p>
   <div class="list">${played.map(l=>[["c",l.chat],["r",l.reply]].map(([k,t])=>t===null?"":`<div class="mini ${k==="c"?"c":""}">${esc(t)}<div class="fb">${["up","bun"].map(v=>`<button data-fb="${esc(t)}" data-v="${v}" aria-pressed="${fb[t]&&fb[t].last===v}">${v==="up"?"Big up":"Bun it"}</button>`).join("")}</div></div>`).join("")).join("")}</div>
-  <p class="note" id="copied" style="margin-top:10px"></p>
+  <p class="note" id="saved" role="status" style="margin-top:10px">${esc(saveMsg)}</p><p class="note" id="copied" style="margin-top:10px"></p>
   <div class="bar">${canTie?'<button class="btn" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="copy">Copy notes</button><button class="btn ${canTie?"ghost small":""}" id="again">New game</button></div>`;
 }
 
@@ -521,9 +576,9 @@ function bind(){
   on("back",()=>{S=null;render()});
   on("scores",()=>{const b=document.querySelector(".stage");if(b&&!b.querySelector(".score")){b.insertAdjacentHTML("afterbegin",standings())}});
   if(S.screen==="write"){
-    const t=document.getElementById("wq");if(t){t.oninput=()=>{ui.wq=t.value;document.getElementById("wuse").disabled=!t.value.trim()};if(!ui.wq)setTimeout(()=>t.focus(),60)}
+    {const n=document.getElementById("wns");if(n)n.onchange=()=>{ui.wns=n.checked}}const t=document.getElementById("wq");if(t){t.oninput=()=>{ui.wq=t.value;document.getElementById("wuse").disabled=!t.value.trim()};if(!ui.wq)setTimeout(()=>t.focus(),60)}
     on("wdraw",()=>{S.wroteQ=true;ui.wq="";S.screen="read";render()});
-    on("wuse",()=>{const q=fixQ(ui.wq||"");if(!q)return;S.wroteQ=true;S.R.chat=q;S.R.need=Math.min(2,blanks(q)||1);S.R.written=true;S.written.push({k:"q",t:q});ui.wq="";S.screen="read";render()});
+    on("wuse",()=>{const q=fixQ(ui.wq||"");if(!q)return;S.wroteQ=true;S.R.chat=q;S.R.need=Math.min(2,blanks(q)||1);S.R.written=true;S.written.push({k:"q",t:q,ns:!!ui.wns});ui.wq="";ui.wns=false;S.screen="read";render()});
   }
   if(S.screen==="read"){
     const qn=()=>R.selector>=0?S.players[R.selector].name:"Table";
@@ -547,11 +602,12 @@ function bind(){
     app.querySelectorAll("[data-mf-hand]").forEach(b=>b.onclick=e=>{e.stopPropagation();likeToggleOne(+b.dataset.mfHand,null)});
     const mfq=app.querySelector("[data-mf-q]");if(mfq)mfq.onclick=e=>{e.stopPropagation();qToggleOne(a.name,null)};
     const d=document.getElementById("duppy");
+    {const n=document.getElementById("dns");if(n)n.onchange=()=>{ui.dns=n.checked}}
     if(d)d.oninput=()=>{const w=d.value.split(/\s+/).filter(Boolean);if(w.length>WORDS)d.value=w.slice(0,WORDS).join(" ");ui.duppy=d.value;document.getElementById("play").disabled=!(ui.sel.length===R.need&&ui.duppy.trim());const c=document.querySelector(".combo");if(c)c.innerHTML=compose(R.chat,ui.sel.map(i=>a.hand[i]===DUPPY?(ui.duppy.trim()||"…"):a.hand[i]))+'<span class="tag">Chat</span>'};
     on("pull",()=>{if(!a.pull)return;ui.swap=!ui.swap;render()});
     on("play",()=>{
       const texts=ui.sel.map(i=>a.hand[i]===DUPPY?ui.duppy.trim():a.hand[i]);
-      R.subs.push({p:R.order[R.cur],texts,cards:ui.sel.map(i=>a.hand[i])});
+      R.subs.push({p:R.order[R.cur],texts,cards:ui.sel.map(i=>a.hand[i]),ns:!!ui.dns});
       a.hand=a.hand.filter((c,i)=>!ui.sel.includes(i));
       a.hand=a.hand.concat(draw((S.mode==="granny"?S.hand+3:S.hand)-a.hand.length));
       ui={sel:[],swap:false,duppy:"",rev:0,crowd:{}};
@@ -571,7 +627,7 @@ function bind(){
   if(S.screen==="pick"){
     app.querySelectorAll("[data-win]").forEach(b=>b.onclick=()=>{buzz([12,40,20]);
       R.win=+b.dataset.win;const w=R.subs[R.win];actor(w.p).score++;
-      S.written=S.written||[];R.subs.forEach((x,k)=>{const j=x.cards.indexOf(DUPPY);if(j>-1)S.written.push({k:"a",t:x.texts[j],full:plain(R.chat,x.texts),won:k===R.win,l:ui.crowd[k]?1:0})});
+      S.written=S.written||[];R.subs.forEach((x,k)=>{const j=x.cards.indexOf(DUPPY);if(j>-1)S.written.push({k:"a",t:x.texts[j],full:plain(R.chat,x.texts),won:k===R.win,l:ui.crowd[k]?1:0,ns:!!x.ns})});
       S.log.push({chat:R.chat,reply:w.cards.every(c=>c!==DUPPY)?w.texts.join(" / "):null,t:w.texts,crowd:Object.keys(ui.crowd).filter(k=>ui.crowd[k]).map(k=>R.subs[k].texts.join(" / ")),ct:Object.keys(ui.crowd).filter(k=>ui.crowd[k]).map(k=>R.subs[k].texts)});
       S.screen="won";render();confetti();
     });
@@ -591,12 +647,13 @@ function bind(){
   });
   }
   if(S.screen==="end"){
+    if(!S.saved){S.saved=true;scheduleSave(oneRecap,{mode:{yaad:"Yaad Style",clash:"Sound Clash",granny:"Granny Rules"}[S.mode]||S.mode,deck:heatLabel(S.heat||"mixed"),summary:S.players.length+" players, "+S.log.length+(S.log.length===1?" round":" rounds")+", one phone"})}
     app.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{const t=b.dataset.fb,v=b.dataset.v;const e=fb[t]||{up:0,bun:0};if(e.last===v){e[v]--;e.last=null}else{if(e.last)e[e.last]--;e[v]++;e.last=v}fb[t]=e;store.set('cg-feedback',fb);render()});
-    on("again",()=>{S=null;render()});
-    on("tie",()=>{const hi=Math.max(...S.players.map(p=>p.score));S.tie=S.players.map((p,i)=>p.score===hi?i:-1).filter(i=>i>-1);startRound()});
+    on("again",()=>{flushSave();S=null;render()});
+    on("tie",()=>{cancelSave();S.saved=false;const hi=Math.max(...S.players.map(p=>p.score));S.tie=S.players.map((p,i)=>p.score===hi?i:-1).filter(i=>i>-1);startRound()});
     on("copy",()=>{
       const lines=["Card game playtest notes","Mode: "+({yaad:"Yaad Style",clash:"Sound Clash",granny:"Granny Rules"}[S.mode])+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")+(l.crowd.length?"  (table laughed: "+l.crowd.join("; ")+")":"")),recapLines(oneRecap()),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
-      const txt=lines.join("\n"),out=document.getElementById("copied");
+      const sec=nsMatch(oneRecap()),txt=lines.filter(l=>!sec(l)).join("\n"),out=document.getElementById("copied");
       navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied. Paste it to Nick."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot of this screen instead."});
     });
   }
@@ -728,7 +785,7 @@ function hRecap(){
   l.sort((a,b)=>b[1]-a[1]);
   const cnt={};Object.values(H.fbh).forEach(h=>h.forEach(i=>{if(!H.played.includes(i))cnt[i]=(cnt[i]|0)+1}));
   const n=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([i,k])=>[RP[i],k]);
-  const wr=(H.wr||[]).slice(-40).map(x=>{if(x.k!=="a")return x;let c=0;Object.values((H.fbl||{})[x.r]||{}).forEach(g=>{if(g.includes(x.i))c++});return {k:"a",t:x.t,full:x.full,won:x.won,l:c}});
+  const wr=(H.wr||[]).slice(-40).map(x=>{if(x.k!=="a")return x;let c=0;Object.values((H.fbl||{})[x.r]||{}).forEach(g=>{if(g.includes(x.i))c++});return {k:"a",t:x.t,full:x.full,won:x.won,l:c,ns:!!x.ns}});
   const q=Object.values(H.fbq||{}).filter(e=>e&&e.p&&e.p.length).map(e=>[e.q,e.p.length]).sort((a,b)=>b[1]-a[1]);
   return {w,l:l.slice(0,40),n,wr,q};
 }
@@ -741,13 +798,13 @@ function hRound(){
   H.chat=hchat();H.need=blanks(CH[H.chat])||1;H.phase="play";send();
 }
 const HQ=()=>H.q||CH[H.chat];
-function hSetQ(t){
+function hSetQ(t,ns){
   if(H.phase!=="write")return;H.wroteQ=true;const q=fixQ(t||"");
-  if(q){H.q=q;H.chat=-1;H.need=Math.min(2,blanks(q)||1);H.wr.push({k:"q",t:q})}else{H.q=null;H.chat=hchat();H.need=blanks(CH[H.chat])||1}
+  if(q){H.q=q;H.chat=-1;H.need=Math.min(2,blanks(q)||1);H.wr.push({k:"q",t:q,ns:!!ns})}else{H.q=null;H.chat=hchat();H.need=blanks(CH[H.chat])||1}
   H.phase="play";send();
 }
 function hNewCard(){if(H.phase!=="play"||H.subs.length)return;H.q=null;H.chat=hchat();H.need=blanks(CH[H.chat])||1;send()}
-function hTake(pid,cards,own){
+function hTake(pid,cards,own,ns){
   if(H.phase!=="play"||!H.expect.includes(pid)||H.subs.some(s=>s.pid===pid))return false;
   if(!Array.isArray(cards)||cards.length!==H.need)return false;
   const hand=(H.hands[pid]||[]).slice();
@@ -755,7 +812,7 @@ function hTake(pid,cards,own){
   const o=cards.includes(-1)?sixWords(own):"";
   if(cards.includes(-1)&&!o)return false;
   H.hands[pid]=hand.concat(hdraw(H.hand-hand.length));
-  H.subs.push({pid,cards:cards.slice(),own:o});
+  H.subs.push({pid,cards:cards.slice(),own:o,ns:!!(ns&&o)});
   if(H.expect.every(x=>H.subs.some(s=>s.pid===x)))hJudge();else send();
   return true;
 }
@@ -771,11 +828,11 @@ function hJudge(){
 function hWin(i){
   if(H.phase!=="judge"||!(i>=0&&i<H.order.length))return;
   H.win=i;const s=H.subs[H.order[i]];const p=H.players.find(x=>x.pid===s.pid);if(p)p.score++;
-  H.wr=H.wr||[];H.order.forEach((si,k)=>{const x=H.subs[si];if(x.cards.includes(-1))H.wr.push({k:"a",t:x.own,full:plain(HQ(),x.cards.map(c=>rtext(c,x.own))),won:k===i,r:H.round,i:k})});
+  H.wr=H.wr||[];H.order.forEach((si,k)=>{const x=H.subs[si];if(x.cards.includes(-1))H.wr.push({k:"a",t:x.own,full:plain(HQ(),x.cards.map(c=>rtext(c,x.own))),won:k===i,r:H.round,i:k,ns:!!x.ns})});
   H.log.push({chat:HQ(),reply:s.cards.includes(-1)?null:s.cards.map(c=>RP[c]).join(" / "),t:s.cards.map(c=>rtext(c,s.own))});
   H.phase="won";send();
 }
-function hNext(){if(H.phase!=="won")return;H.round++;if(H.round>=H.total){H.phase="end";H.call=null;send()}else hRound()}
+function hNext(){if(H.phase!=="won")return;H.round++;if(H.round>=H.total){H.phase="end";H.call=null;scheduleSave(hRecap,{mode:"Phones",deck:heatLabel(H.heat),summary:H.players.length+" players, "+(H.log||[]).length+((H.log||[]).length===1?" round":" rounds")+", phones"});send()}else hRound()}
 function hPull(pid,card){
   const p=H.players.find(x=>x.pid===pid);const hand=H.hands[pid];
   if(!p||!p.pull||!hand||H.phase!=="play")return;const k=hand.indexOf(card);if(k<0)return;
@@ -799,13 +856,13 @@ function hostPeers(ch){
     const sub=pr.sub;
     if(sub&&sub.ep===H.epoch&&sub.r===H.round&&H.phase==="play"&&H.expect.includes(pid)&&!H.subs.some(s=>s.pid===pid)){
       const k=sub.k|0;H.rej=(H.rej||[]).filter(x=>x[0]!==pid);
-      if(!hTake(pid,sub.c,sub.o)){H.rej.push([pid,k]);changed=true}
+      if(!hTake(pid,sub.c,sub.o,sub.ns===true)){H.rej.push([pid,k]);changed=true}
     }
     if(pr.lk&&hLike(pid,pr.lk)&&H.phase==="end")changed=true;
     const pk=pr.pick;
     if(pk&&pk.ep===H.epoch&&pk.r===H.round&&H.phase==="judge"&&pid===H.sel)hWin(pk.i);
     const wq=pr.wq;
-    if(wq&&wq.ep===H.epoch&&wq.r===H.round&&H.phase==="write"&&pid===H.sel)hSetQ(typeof wq.t==="string"?wq.t:"");
+    if(wq&&wq.ep===H.epoch&&wq.r===H.round&&H.phase==="write"&&pid===H.sel)hSetQ(typeof wq.t==="string"?wq.t:"",wq.ns===true);
   }
   if(changed||ch.joined.length)send();else render();
 }
@@ -869,7 +926,7 @@ function hostGame(){
   hostSave();connect("host",H.code);
 }
 function resumeHost(){const h=store.get('cg-host',null);if(!h||!h.code)return;H=h;connect("host",H.code)}
-function leaveGame(){
+function leaveGame(){flushSave();
   clearInterval(hb);
   if(M&&M.rm){M.rm.presence({code:null,sub:null,pick:null,lk:null}).catch(()=>{});if(M.rm!==M.lobby&&M.rm.leave)M.rm.leave().catch(()=>{})}
   if(M&&M.role==="host"&&H&&(H.phase==="end"||H.phase==="lobby"))store.set('cg-host',null);
@@ -880,10 +937,10 @@ function leaveGame(){
 function act(kind,payload){
   const d=M.st;
   if(M.role==="host"){
-    if(kind==="sub")hTake(myPid,payload.c,payload.o);
+    if(kind==="sub")hTake(myPid,payload.c,payload.o,payload.ns===true);
     if(kind==="pull")hPull(myPid,payload.c);
     if(kind==="pick")hWin(payload.i);
-    if(kind==="wq")hSetQ(payload.t);
+    if(kind==="wq")hSetQ(payload.t,payload.ns===true);
     return;
   }
   const o={};o[kind]=Object.assign({ep:d.ep,r:d.r},payload);
@@ -928,7 +985,7 @@ function vMWrite(d){
   return `${mTop(prog)}<div class="stage" style="justify-content:flex-start">
   <div><div class="note">Your turn to write the question</div><div class="who">${esc(M.name)}</div></div>
   <textarea id="mwq" rows="3" maxlength="140" placeholder="Write a Chat card. Put ___ where the answer goes." aria-label="Your question">${esc(M.ui.wq||"")}</textarea>
-  <p class="note">Leave one blank: ___. Everyone answers it with their Replies. It goes in tonight’s recap for Nick.</p></div>
+  <p class="note">Leave one blank: ___. Everyone answers it with their Replies. It goes in tonight’s recap and saves to Nick’s sheet, with no names.</p><label class="nosave"><input type="checkbox" id="mwns" ${M.ui.wns?"checked":""}> Don’t save my card to Nick’s sheet</label></div>
   <div class="bar"><button class="btn ghost small" id="mwdraw">Draw a card instead</button><button class="btn" id="mwuse" ${(M.ui.wq||"").trim()?"":"disabled"}>Use my question</button></div>`;
 }
 function vMPlay(d){
@@ -958,7 +1015,7 @@ function vMPlay(d){
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px" data-mq>${ui.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span>${lkFor(d).q===d.r?LK:""}</div><button class="sronly" data-mf-mq aria-label="Mark funny: the question">Mark funny</button>
   ${d.r===0?TESTNOTE:""}<div class="note">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":swapping?"Swapping your card…":ui.swap?"Tap the card you want to swap.":d.n>1?`Pick ${d.n} in order.`:"Tap a Reply. Swipe for more."} Hold any card that makes you laugh.</div>
   <div class="hand deal ${ui.swap?"swap":""}">${hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===-1?"duppy":""} ${k>-1?"sel":""}" data-mcard="${i}" style="animation-delay:${i*45}ms">${c===-1?"Blank card. Write your own Reply, ten words max.":esc(RP[c]||"")}<span class="tag">${c===-1?"Blank":"Reply"}</span>${k>-1&&d.n>1?`<span class="num">${k+1}</span>`:""}${c!==-1&&lkFor(d).h.includes(c)?LK:""}</button>`;return c===-1?card:`<div class="hc">${card}<button class="sronly" data-mf-mhand="${c}" aria-label="Mark funny: ${esc(RP[c]||"")}">Mark funny</button></div>`}).join("")}</div>
-  ${hasDuppy?`<input type="text" id="mown" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.own)}" aria-label="Your own Reply">`:""}
+  ${hasDuppy?`<input type="text" id="mown" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.own)}" aria-label="Your own Reply"><label class="nosave"><input type="checkbox" id="mns" ${ui.ns?"checked":""}> Don’t save my card to Nick’s sheet</label>`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="mpull" ${pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${pull?"":" used"}`}</button><button class="btn" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`;
 }
@@ -1003,7 +1060,7 @@ function vMEnd(d){
   const head=tops.length===1?`${esc(tops[0][1])} takes it`:`Shared win: ${tops.map(p=>esc(p[1])).join(" and ")}`;
   return `${mTop("Final")}<h1>${head}</h1>${mStand(d)}
   ${d.rc?`<h2>Playtest recap</h2>${recapHTML(d.rc,false)}`:""}
-  ${M.role==="host"?'<p class="note" id="copied" style="margin-top:12px"></p>':""}
+  ${M.role==="host"?`<p class="note" id="saved" role="status" style="margin-top:12px">${esc(saveMsg)}</p><p class="note" id="copied" style="margin-top:12px"></p>`:""}
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn ghost small" id="hcopy">Copy notes</button><button class="btn" id="hagain">Play again</button>':""}</div>`;
 }
 function bindM(){
@@ -1017,15 +1074,16 @@ function bindM(){
       const d=M.st;if(!d)return;
   if(M.role==="host"){
     on("hstart",()=>{buzz(10);hStart()});app.querySelectorAll("[data-hround]").forEach(b=>b.onclick=()=>{H.rounds=Math.min(phoneMax(),Math.max(1,Math.min(H.rounds||10,phoneMax())+(+b.dataset.hround)));setup.rounds=H.rounds;store.set('cg-setup',setup);send()});on("hcallset",()=>{const el=document.getElementById("hcall");const v=el?el.value.trim():"";const u=callOK(v);M.callDraft=null;if(v&&!u){M.callDraft=v;const n=document.getElementById("hcallnote");if(n)n.textContent="That link won\u2019t work here. Use a WhatsApp, FaceTime, Google Meet or Zoom call link that starts with https.";return}H.call=u;send()});on("hcallclear",()=>{H.call=null;send()});{const el=document.getElementById("hcall");if(el)el.oninput=()=>{M.callDraft=el.value};}on("hcard",hNewCard);on("hgo",hJudge);on("hnext",hNext);
-    on("hagain",()=>{hFbReset();H.phase="lobby";H.players.forEach(p=>{p.score=0;p.pull=1});send()});
+    on("hagain",()=>{flushSave();hFbReset();H.phase="lobby";H.players.forEach(p=>{p.score=0;p.pull=1});send()});
     app.querySelectorAll("[data-kick]").forEach(b=>b.onclick=()=>hostKick(b.dataset.kick));
-    on("hcopy",()=>{const r=H.read;const txt=["Card game playtest notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")),recapLines(hRecap())).join("\n");const out=document.getElementById("copied");navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot instead."})});
+    on("hcopy",()=>{const r=H.read;const txt=["Card game playtest notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")),recapLines(hRecap())).filter((l,_,a,sec=nsMatch(hRecap()))=>!sec(l)).join("\n");const out=document.getElementById("copied");navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot instead."})});
   }
   if(d.ph==="write"){
     const t=document.getElementById("mwq");
     if(t){t.oninput=()=>{M.ui.wq=t.value;document.getElementById("mwuse").disabled=!t.value.trim()};if(!M.ui.wq)setTimeout(()=>t.focus(),60)}
     on("mwdraw",()=>{M.ui.wq="";act("wq",{t:""})});
-    on("mwuse",()=>{const q=fixQ(M.ui.wq||"");if(!q)return;M.ui.wq="";act("wq",{t:q})});
+    on("mwuse",()=>{const q=fixQ(M.ui.wq||"");if(!q)return;const ns=!!M.ui.wns;M.ui.wq="";M.ui.wns=false;act("wq",{t:q,ns})});
+    {const n=document.getElementById("mwns");if(n)n.onchange=()=>{M.ui.wns=n.checked}}
     on("hwdraw",()=>{if(M.role==="host")hSetQ("")});
   }
   if(d.ph==="play"){
@@ -1042,13 +1100,14 @@ function bindM(){
     const mq=app.querySelector("[data-mq]");if(mq)holdable(mq,()=>{const lk=lkFor(d);lk.q=lk.q===d.r?-1:d.r;markLk(mq,lk.q===d.r);sendLk(false)});
     app.querySelectorAll("[data-mf-mhand]").forEach(b=>b.onclick=e=>{e.stopPropagation();const c=+b.dataset.mfMhand,lk=lkFor(d);const k=lk.h.indexOf(c);if(k>-1)lk.h.splice(k,1);else lk.h.push(c);markLk(app.querySelector(`[data-mcard="${hand.indexOf(c)}"]`),k<0);sendLk(false)});
     const mfmq=app.querySelector("[data-mf-mq]");if(mfmq)mfmq.onclick=e=>{e.stopPropagation();const lk=lkFor(d);lk.q=lk.q===d.r?-1:d.r;markLk(mq,lk.q===d.r);sendLk(false)};
+    {const n=document.getElementById("mns");if(n)n.onchange=()=>{ui.ns=n.checked}}
     const o=document.getElementById("mown");
     if(o){o.oninput=()=>{const w=o.value.split(/\s+/).filter(Boolean);if(w.length>WORDS)o.value=w.slice(0,WORDS).join(" ");ui.own=o.value;document.getElementById("mplay").disabled=!(ui.sel.length===d.n&&ui.own.trim());const c=document.querySelector(".combo");if(c)c.innerHTML=compose((d.q||CH[d.c]),ui.sel.map(i=>rtext(hand[i],ui.own.trim())))+'<span class="tag">Chat</span>'};o.onblur=()=>setTimeout(()=>{if(M&&document.activeElement!==document.getElementById("mown"))render()},0)}
     on("mpull",()=>{ui.swap=!ui.swap;render()});
     on("mplay",()=>{
       const c=ui.sel.map(i=>hand[i]);const own=c.includes(-1)?sixWords(ui.own):"";
       ui.tries=(ui.tries|0)+1;ui.sent={r:d.r,k:ui.tries,texts:c.map(x=>rtext(x,own))};buzz(12);
-      act("sub",{c,o:own,k:ui.tries});render();
+      act("sub",{c,o:own,k:ui.tries,ns:!!(own&&ui.ns)});render();
     });
   }
   if(d.ph==="judge"&&d.sel===myPid){
