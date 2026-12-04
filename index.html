@@ -138,21 +138,27 @@ input[type=text]{font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Se
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="calm">
-:root{color-scheme:light;--bg:#f5f5f2;--bg2:#f5f5f2;--ink:#111311;--text:#111311;--muted:#5f6660;--line:rgba(0,0,0,.12);--paper:#fff;--green:#0a7a4a;--gold:#f2b705;--gold2:#d9a300}
+:root{color-scheme:light;--bg:#f6f6f3;--bg2:#f6f6f3;--ink:#151715;--text:#151715;--muted:#5f6660;--line:rgba(0,0,0,.12);--paper:#fbfbf8;--green:#12613C;--gold:#F2C94C;--gold2:#d9a91f}
 body::before{display:none}
 body{background:var(--bg);color:var(--text)}
 .brand{color:var(--green);letter-spacing:-.01em;font-weight:800}
+.band{height:6px;border-radius:3px;margin:2px 0 12px;background:linear-gradient(90deg,var(--ink) 0 33.3%,var(--green) 33.3% 66.6%,var(--gold) 66.6%)}
 h1{letter-spacing:-.02em;font-weight:800}
 h2{color:var(--text);font-weight:800}
-.card{box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.1)}
 .chat,.combo,.mini.c{background:var(--ink);color:#fff}
-.chat .blank{border-bottom-color:#fff}
-.combo b.fill{background:#fff;color:var(--ink)}
-.reply{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.reply.sel{border-color:var(--green);transform:translateY(-4px);box-shadow:0 0 0 3px rgba(10,122,74,.25),0 12px 24px rgba(0,0,0,.12)}
-.reply:focus-visible{outline-color:var(--green)}
-.reply.duppy{background:repeating-linear-gradient(-45deg,#fff,#fff 10px,#f0f0ec 10px,#f0f0ec 20px);color:#555}
-.reply .num{background:var(--green);color:#fff}
+.chat .blank{border-bottom-color:var(--gold)}
+.combo b.fill{background:none;color:var(--gold);padding:0}
+.reply{background:var(--paper);color:var(--ink);border:2px solid var(--green);border-left-width:8px}
+.reply.sel{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 0 0 3px rgba(242,201,76,.45),0 12px 24px rgba(0,0,0,.14)}
+.reply:focus-visible{outline-color:var(--gold)}
+.reply.duppy{background:repeating-linear-gradient(-45deg,#fbfbf8,#fbfbf8 10px,#eef3ef 10px,#eef3ef 20px);color:#3c4a40;border-style:dashed;border-left-style:solid}
+.reply .num{background:var(--gold);color:var(--ink)}
+.reply[data-win],.reply[data-mwin],.fan .reply,.clash .reply{background:var(--green);color:#fff;border-color:var(--green)}
+.reply[data-win] b,.reply[data-mwin] b{color:var(--gold)}
+.card.win{background:var(--gold);color:var(--ink)}
+.card.win b.fill{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.card.win .tag{opacity:.9;font-weight:800}
 .btn{background:var(--green);color:#fff;box-shadow:none;font-weight:700;letter-spacing:0}
 .btn:active{transform:scale(.98);box-shadow:none}
 .btn.ghost{background:#fff;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
@@ -164,15 +170,16 @@ h2{color:var(--text);font-weight:800}
 input[type=text]{background:#fff;border-width:1px}
 .x{background:#fff;border-width:1px}
 .score div{background:#fff;border:1px solid var(--line)}
-.score .lead{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.score .lead{background:#fff;color:var(--green);border:2px solid var(--green);font-weight:800}
 .who,.handoff .who{color:var(--text)}
 .who.code{color:var(--text);text-shadow:none}
-.burst .bu{color:var(--gold);text-shadow:none}
+.burst .bu{color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.18)}
 .mini{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .fb button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
 .mini.c .fb button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
-.crowd{background:rgba(10,122,74,.1)}
-.flip::before{background:var(--ink);color:#fff}
+.crowd{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.crowd[aria-pressed=true],.lol[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flip::before{color:var(--gold);background:linear-gradient(33deg,transparent 44%,var(--green) 44% 47%,var(--gold) 47% 53%,var(--green) 53% 56%,transparent 56%),linear-gradient(-33deg,transparent 44%,var(--green) 44% 47%,var(--gold) 47% 53%,var(--green) 53% 56%,transparent 56%),var(--ink)}
 .tagp{background:#fff}
 .tagp.me{border-color:var(--green)}
 .tagp.done{background:var(--green);color:#fff}
@@ -289,12 +296,12 @@ function render(){
 function top(right){return `<div class="top"><span class="brand">Big Up</span>${right?`<span class="pill">${right}</span>`:""}</div>`}
 function vSetup(){
   const m=setup.mode;
-  return `${top("Playtest deck v5 draft · open")}
-  <h1>Jamaican card game</h1>
+  return `${top("Playtest deck v5")}
+  <h1>Jamaican card game</h1><div class="band" aria-hidden="true"></div>
   <div class="fan deal" aria-hidden="true">
-    <div class="card chat">Granny's cure for absolutely everything: <span class="blank"></span><span class="tag">Chat</span></div>
-    <div class="card reply r1">Vicks VapoRub for fever, heartbreak and exam stress<span class="tag">Reply</span></div>
-    <div class="card reply r2">Bush tea strong enough to wake a duppy<span class="tag">Reply</span></div>
+    <div class="card chat">Granny cure fi every sickness: <span class="blank"></span><span class="tag">Chat</span></div>
+    <div class="card reply r1">Vicks fi fever, heartbreak and exam<span class="tag">Reply</span></div>
+    <div class="card reply r2">Bush tea weh wake up duppy<span class="tag">Reply</span></div>
   </div>
   <div class="panel"><h2 style="margin-top:0">How are you playing?</h2><div class="chips">${[["one","One phone","Passed round the table"],["many","Everyone's phones","Join with a room code"]].map(([k,t,s])=>`<button class="chip" data-play="${k}" aria-pressed="${setup.play===k}">${t}<small>${s}</small></button>`).join("")}</div></div>
   ${setup.play==="many"?vManySetup():`<p class="muted">${HEAT[setup.heat].chat.length} Chat cards, ${HEAT[setup.heat].reply.length+(setup.heat==="family"?0:5)} Reply cards in this deck.</p>
@@ -390,7 +397,7 @@ function vPick(){
 function vWon(){
   const R=S.R,w=R.subs[R.win];const a=actor(w.p);
   return `${top(S.tie?"Tiebreak":progress())}<div class="stage"><div class="burst"><div class="bu">Big up!</div><div class="who">${esc(a.name)}</div></div>
-  <div class="card combo deal">${compose(R.chat,w.texts)}<span class="tag">Winner</span></div></div>
+  <div class="card combo win deal">${compose(R.chat,w.texts)}<span class="tag">Round winner</span></div></div>
   <div class="bar"><button class="btn ghost small" id="scores">Scores</button><button class="btn" id="next">${S.tie||S.round+1>=S.total?"Final scores":"Next round"}</button></div>`;
 }
 function standings(){
@@ -516,7 +523,7 @@ function bind(){
 function alertNote(t){let n=document.getElementById("warn");if(!n){app.querySelector(".bar").insertAdjacentHTML("beforebegin",'<p class="note" id="warn" role="alert"></p>');n=document.getElementById("warn")}n.textContent=t}
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const cols=["#f2b705","#0a7a4a","#111311","#d9a300"];
+  const cols=["#F2C94C","#12613C","#151715","#d9a91f"];
   for(let i=0;i<40;i++){const c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%4];c.style.animationDuration=(1.4+Math.random()*1.4)+"s";c.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
 }
 /* ===== Phone mode: everyone plays from their own phone =====
@@ -876,7 +883,7 @@ function vMWon(d){
   const s=d.sb[d.w],chat=CH[d.c];
   const last=d.r+1>=d.t;
   return `${mTop(`Round ${d.r+1} of ${d.t}`)}<div class="stage"><div class="burst"><div class="bu">Big up!</div><div class="who">${esc(nameOf(d,d.wp))}</div></div>
-  <div class="card combo deal">${compose(chat,subTexts(s))}<span class="tag">Winner</span></div>${mStand(d)}</div>
+  <div class="card combo win deal">${compose(chat,subTexts(s))}<span class="tag">Round winner</span></div>${mStand(d)}</div>
   <div class="bar">${M.role==="host"?`<button class="btn" id="hnext">${last?"Final scores":"Next round"}</button>`:`<p class="note" style="margin:0 auto">${esc(nameOf(d,d.host))} deals the next card.</p>`}</div>`;
 }
 function mStand(d){
