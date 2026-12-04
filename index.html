@@ -919,7 +919,7 @@ function vMLobby(d,inGame){
   <p class="muted">${host?"Everyone opens this same page, taps Everyone's phones, then Join.":inGame?`You're in. ${esc(nameOf(d,d.host))} deals when everyone's here.`:"Joining…"}</p></div>
   <div class="panel"><h2 style="margin-top:0">At the table · ${d.pl.length}</h2>${host?`<div class="list">${d.pl.map(p=>`<div class="mini row" style="justify-content:space-between">${esc(p[1])}${p[0]===myPid?" (you)":`<button class="x" style="color:inherit;min-height:36px;min-width:36px" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`}</div>`).join("")}</div>`:roster(d)}</div>
   <p class="note">${{family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[d.heat]} · ${d.t||""} rounds · Selector moves round the table</p>${host?`<div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Rounds</span><div class="stepper"><button class="chip" data-hround="-1" aria-label="Fewer rounds">−</button><b aria-live="polite">${d.t}</b><button class="chip" data-hround="1" aria-label="More rounds">+</button></div></div><p class="note" style="margin:6px 0 0">Up to ${d.mx} rounds for ${Math.max(3,d.pl.length)} players before any card comes back.</p>`:""}</div>
-  ${host?`<div class="panel"><h2 style="margin-top:0">Call link <small class="muted">optional</small></h2><div class="join"><input type="url" id="hcall" placeholder="Paste a WhatsApp or FaceTime link" value="${esc(M.callDraft!=null?M.callDraft:(d.call||""))}" autocomplete="off" aria-label="Call link"><button class="btn small" id="hcallset">${d.call?"Update":"Add"}</button></div><p class="note" id="hcallnote" style="margin:8px 0 0">${d.call?"Everyone sees a Join call button. It only opens when they tap it.":"For family joining from somewhere else. The game works the same without it."}</p>${d.call?`<button class="btn ghost small" id="hcallclear" style="margin-top:8px">Remove link</button>`:""}</div>`:d.call&&callOK(d.call)?`<div class="panel"><p class="note" style="margin:0">On the call? Tap Join call at the top. Your hand stays here when you come back.</p></div>`:""}
+  <div class="panel invite"><button class="btn" id="minvite" style="width:100%">Invite</button><p class="note" style="margin:8px 0 0">Playing apart? Start a video call in your group chat.</p><p class="note" id="minvnote" role="status" style="margin:6px 0 0"></p></div>
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button>${host?`<button class="btn" id="hstart" ${d.pl.length<3?"disabled":""}>${d.pl.length<3?`Need ${3-d.pl.length} more`:"Deal"}</button>`:""}</div>`;
 }
 function vMWrite(d){
@@ -1009,7 +1009,12 @@ function vMEnd(d){
 function bindM(){
   const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f};
   on("mleave",leaveGame);
-  const d=M.st;if(!d)return;
+    on("minvite",()=>{const url=location.origin+location.pathname,code=(M.code||"").toUpperCase();
+      const text=`Come play Big Up with us. Open the link, tap Everyone's phones, then join room ${code}.`;
+      const note=t=>{const n=document.getElementById("minvnote");if(n)n.textContent=t};
+      const copy=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text+" "+url).then(()=>note("Invite copied. Paste it in your group chat."),()=>note(`Send this: ${url} · room ${code}`)):note(`Send this: ${url} · room ${code}`);
+      if(navigator.share)navigator.share({title:"Big Up",text,url}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()});
+      const d=M.st;if(!d)return;
   if(M.role==="host"){
     on("hstart",()=>{buzz(10);hStart()});app.querySelectorAll("[data-hround]").forEach(b=>b.onclick=()=>{H.rounds=Math.min(phoneMax(),Math.max(1,Math.min(H.rounds||10,phoneMax())+(+b.dataset.hround)));setup.rounds=H.rounds;store.set('cg-setup',setup);send()});on("hcallset",()=>{const el=document.getElementById("hcall");const v=el?el.value.trim():"";const u=callOK(v);M.callDraft=null;if(v&&!u){M.callDraft=v;const n=document.getElementById("hcallnote");if(n)n.textContent="That link won\u2019t work here. Use a WhatsApp, FaceTime, Google Meet or Zoom call link that starts with https.";return}H.call=u;send()});on("hcallclear",()=>{H.call=null;send()});{const el=document.getElementById("hcall");if(el)el.oninput=()=>{M.callDraft=el.value};}on("hcard",hNewCard);on("hgo",hJudge);on("hnext",hNext);
     on("hagain",()=>{hFbReset();H.phase="lobby";H.players.forEach(p=>{p.score=0;p.pull=1});send()});
