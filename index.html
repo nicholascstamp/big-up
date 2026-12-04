@@ -4,34 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Game Playtest</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+
 <style>
 /* VOICE occasion: a loud yard party game, played on one phone passed round the table
    IDEA a hand-painted sound system sign: flag saltire on deep green, gold Chat cards, white Reply cards
    PICTURE the cards themselves, large; at rest a fanned Chat card with two Replies
    COLOUR deep green ground, Jamaican gold Chat cards, white Reply cards with green ink, black ink
-   TYPE Bungee for signage and names, Archivo for card text
+   TYPE system font (calm theme, Dec 4)
    LAYOUT one column, one screen per step; cards centre stage, actions pinned at the bottom */
 :root{color-scheme:dark;--bg:#07432c;--bg2:#053421;--gold:#ffc72c;--gold2:#f2a900;--ink:#101410;--paper:#fffdf6;--green:#0a6b43;--text:#f4fbf6;--muted:#b9d8c6;--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font:16px/1.45 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(33deg,transparent 46%,rgba(255,199,44,.13) 46%,rgba(255,199,44,.13) 54%,transparent 54%),linear-gradient(-33deg,transparent 46%,rgba(255,199,44,.13) 46%,rgba(255,199,44,.13) 54%,transparent 54%),radial-gradient(120% 80% at 50% 0%,#0b5a3b,var(--bg2))}
 #app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.brand{font:20px/1 Bungee,Impact,sans-serif;color:var(--gold)}
+.brand{font:20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold)}
+.stepper{display:flex;align-items:center;gap:10px}.stepper b{min-width:2ch;text-align:center;font-size:20px}
+.callbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:13px;color:var(--ink,#111);background:var(--gold);border-radius:99px;padding:6px 12px;min-height:32px}
 .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 11px;white-space:nowrap}
-h1{font:clamp(30px,8vw,44px)/1.05 Bungee,Impact,sans-serif;margin:6px 0 10px;letter-spacing:-.01em;text-wrap:balance}
-h2{font:22px/1.15 Bungee,Impact,sans-serif;margin:18px 0 8px;color:var(--gold)}
+h1{font:clamp(30px,8vw,44px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;margin:6px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font:22px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;margin:18px 0 8px;color:var(--gold)}
 p{margin:0 0 10px}
 .muted{color:var(--muted)}
 .legal{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px calc(12px + env(safe-area-inset-bottom));opacity:.8}
 .grow{flex:1}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6px 0}
 .card{border-radius:18px;padding:20px 20px 46px;position:relative;font-weight:800;font-size:clamp(20px,5.6vw,25px);line-height:1.22;box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.28);text-wrap:pretty}
-.card .tag{position:absolute;left:20px;bottom:14px;font:13px/1 Bungee,Impact,sans-serif;opacity:.75}
+.card .tag{position:absolute;left:20px;bottom:14px;font:13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;opacity:.75}
 .card .ico{position:absolute;right:16px;bottom:12px;font-size:13px;font-weight:700;opacity:.8}
 .chat{background:var(--gold);color:var(--ink);min-height:200px}
 .chat .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--ink);transform:translateY(-.18em)}
@@ -39,24 +39,33 @@ p{margin:0 0 10px}
 .reply:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .reply.sel{border-color:var(--gold2);transform:translateY(-6px) rotate(-1deg);box-shadow:0 0 0 4px rgba(255,199,44,.35),0 18px 30px rgba(0,0,0,.35)}
 .reply.duppy{background:repeating-linear-gradient(-45deg,#fff,#fff 10px,#eef6f1 10px,#eef6f1 20px);color:#2b4d3c}
-.reply .num{position:absolute;right:12px;top:10px;font:15px/28px Bungee,sans-serif;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);text-align:center}
+.reply .num{position:absolute;right:12px;top:10px;font:15px/28px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);text-align:center}
 .swap .reply{animation:wiggle .5s infinite alternate}
 @keyframes wiggle{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .hand{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 16px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
 .hand::-webkit-scrollbar{display:none}
-.hand .reply{flex:0 0 min(64vw,240px);scroll-snap-align:center;min-height:170px}
+.hand>.reply,.hand .hc{flex:0 0 min(64vw,240px);scroll-snap-align:center;min-height:170px}
+.hand .hc{position:relative;display:flex}
+.hand .hc>.reply{flex:1 1 auto;min-height:170px}
+.lol{position:absolute;right:10px;bottom:10px;min-height:36px;min-width:44px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#111311;font:700 14px/1 system-ui,sans-serif;padding:6px 12px;cursor:pointer;z-index:2}
+.lol[aria-pressed=true]{background:#f2b705;border-color:#f2b705}
+.lolrow{display:flex;justify-content:center;margin-top:10px}
+.lolrow .lol{position:static}
+.mini .lol{position:static;margin-top:8px}
+.recap h2{margin:18px 0 6px}
+.recap .mini small{display:block;font-weight:600;opacity:.7;margin-top:4px}
 .deal .reply,.deal .chat{animation:deal .45s cubic-bezier(.2,.8,.2,1.2) both}
 @keyframes deal{from{opacity:0;translate:0 40px;rotate:6deg;scale:.92}to{opacity:1;translate:none;rotate:none;scale:none}}
 .reply:not(.sel):active{scale:.97;transition:scale .08s}
 .flip{animation:flip .72s cubic-bezier(.25,.7,.3,1) both;transform-style:preserve-3d}
-.flip::before{content:"Big Up";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 Bungee,Impact,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
+.flip::before{content:"Big Up";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
 @keyframes flip{0%{transform:perspective(1000px) rotateY(180deg) scale(.94)}40%{transform:perspective(1000px) rotateY(90deg) scale(.97)}75%{transform:perspective(1000px) rotateY(-7deg) scale(1.02)}100%{transform:none}}
 @keyframes cardback{0%,40%{opacity:1;transform:scaleX(-1)}40.1%,100%{opacity:0}}
 .combo{background:var(--gold);color:var(--ink)}
 .combo b.fill{color:var(--green);background:var(--paper);border-radius:6px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .bar{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;background:linear-gradient(transparent,var(--bg2) 30%)}
 button{font:inherit}
-.btn{flex:1 1 auto;min-height:52px;border-radius:14px;border:0;padding:12px 18px;font:17px/1.1 Bungee,Impact,sans-serif;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--gold2);transition:transform .08s}
+.btn{flex:1 1 auto;min-height:52px;border-radius:14px;border:0;padding:12px 18px;font:17px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--gold2);transition:transform .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold2)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
@@ -69,17 +78,17 @@ button{font:inherit}
 .chip:active{scale:.96}
 .chip[aria-pressed=true]{background:var(--paper);color:var(--green);border-color:var(--paper)}
 .chip small{display:block;font-weight:500;font-size:13px;opacity:.8}
-input[type=text]{font:16px Archivo,sans-serif;min-height:46px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);padding:10px 12px;width:100%}
+input[type=text]{font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;min-height:46px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);padding:10px 12px;width:100%}
 .names{display:grid;gap:8px}
 .names .row{flex-wrap:nowrap}
 .x{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--text);font-size:20px;cursor:pointer}
 .score{display:grid;gap:6px}
 .score div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);font-weight:700}
 .score .lead{background:var(--paper);color:var(--green)}
-.score span:last-child{font:18px Bungee,sans-serif;font-variant-numeric:tabular-nums}
-.who{font:clamp(34px,10vw,52px)/1 Bungee,Impact,sans-serif;color:var(--gold);margin:6px 0;overflow-wrap:anywhere}
+.score span:last-child{font:18px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.who{font:clamp(34px,10vw,52px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);margin:6px 0;overflow-wrap:anywhere}
 .burst{position:relative;text-align:center;padding:16px 0 4px}
-.burst .bu{font:clamp(46px,15vw,78px)/.95 Bungee,Impact,sans-serif;color:var(--gold);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 4px 0 #0a2c1d}
+.burst .bu{font:clamp(46px,15vw,78px)/.95 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 4px 0 #0a2c1d}
 .burst .who{animation:rise .45s .18s cubic-bezier(.2,.8,.2,1) both}
 .combo.deal{animation:deal .5s .3s cubic-bezier(.2,.8,.2,1.2) both}
 @keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
@@ -125,9 +134,51 @@ input[type=text]{font:16px Archivo,sans-serif;min-height:46px;border-radius:12px
 .tagp.me{border-color:var(--gold)}
 .tagp.done{background:var(--paper);color:var(--green)}
 .join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.join input{text-transform:uppercase;letter-spacing:.2em;font-family:Bungee,Impact,sans-serif}
+.join input{text-transform:uppercase;letter-spacing:.2em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="calm">
+:root{color-scheme:light;--bg:#f5f5f2;--bg2:#f5f5f2;--ink:#111311;--text:#111311;--muted:#5f6660;--line:rgba(0,0,0,.12);--paper:#fff;--green:#0a7a4a;--gold:#f2b705;--gold2:#d9a300}
+body::before{display:none}
+body{background:var(--bg);color:var(--text)}
+.brand{color:var(--green);letter-spacing:-.01em;font-weight:800}
+h1{letter-spacing:-.02em;font-weight:800}
+h2{color:var(--text);font-weight:800}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+.chat,.combo,.mini.c{background:var(--ink);color:#fff}
+.chat .blank{border-bottom-color:#fff}
+.combo b.fill{background:#fff;color:var(--ink)}
+.reply{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.reply.sel{border-color:var(--green);transform:translateY(-4px);box-shadow:0 0 0 3px rgba(10,122,74,.25),0 12px 24px rgba(0,0,0,.12)}
+.reply:focus-visible{outline-color:var(--green)}
+.reply.duppy{background:repeating-linear-gradient(-45deg,#fff,#fff 10px,#f0f0ec 10px,#f0f0ec 20px);color:#555}
+.reply .num{background:var(--green);color:#fff}
+.btn{background:var(--green);color:#fff;box-shadow:none;font-weight:700;letter-spacing:0}
+.btn:active{transform:scale(.98);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--green)}
+.callbtn{background:var(--green);color:#fff}
+.panel{background:#fff;border-color:var(--line)}
+.chip{border-width:1px;background:#fff}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=text]{background:#fff;border-width:1px}
+.x{background:#fff;border-width:1px}
+.score div{background:#fff;border:1px solid var(--line)}
+.score .lead{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.who,.handoff .who{color:var(--text)}
+.who.code{color:var(--text);text-shadow:none}
+.burst .bu{color:var(--gold);text-shadow:none}
+.mini{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fb button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.mini.c .fb button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.crowd{background:rgba(10,122,74,.1)}
+.flip::before{background:var(--ink);color:#fff}
+.tagp{background:#fff}
+.tagp.me{border-color:var(--green)}
+.tagp.done{background:var(--green);color:#fff}
+.pill{background:#fff}
+</style>
+
 </head>
 <body>
 <div id="app"><p>Loading the deck…</p></div>
@@ -145,8 +196,8 @@ input[type=text]{font:16px Archivo,sans-serif;min-height:46px;border-radius:12px
 </script>
 <script>
 {
-const DECK = {"chat": ["Granny's cure for absolutely everything: ___.", "Granny won't write down the recipe, but she'll tell you the secret is ___.", "Mummy said \"we have food at home.\" The food at home was ___.", "Text from Mummy, 6:02 a.m.: \"Call me. It's about ___.\"", "Uncle has been saving ___ in the freezer since before the last Olympics.", "Auntie said \"nobody nuh fi know.\" By Sunday, Pastor was preaching about ___.", "The church microphone should never have been handed to ___.", "The barrel from foreign finally cleared customs. Inside was ___.", "Christmas at Granny's: ham, sorrel, rum cake and ___.", "Sunday dinner was going fine until somebody brought up ___.", "Patty price gone up again, and I blame ___.", "CXC results came out and Mummy only asked about ___.", "The principal called an emergency assembly about ___. Again.", "The barber spun the chair around. The first thing I noticed was ___.", "It was my turn to collect the partner draw. The banker showed up with ___ instead.", "The domino table had one rule: nobody was allowed to bring up ___ again.", "The visa officer looked at my papers and said, \"Explain ___.\"", "My cousin came back from foreign and now she can't handle ___.", "I just landed at Norman Manley, and the first thing I saw was ___.", "Jamaicans in foreign will miss a wedding, but they'll never miss ___.", "My auntie brought one suitcase for herself and one for ___.", "The suitcase is two pounds over. Mummy would rather leave her passport than leave ___.", "Friday evening Western Union line, and the man in front of me is sending money for ___.", "Taxi man said \"one more can fit,\" and now I'm sitting beside ___.", "The coaster conductor is hanging off the door, bawling out ___.", "Half Way Tree traffic stopped dead because of ___.", "Duppy don't frighten me. What frightens me is ___.", "The Nine Night was dead quiet until somebody brought out ___.", "Granny put salt across the doorway to keep out duppy and ___.", "The whole district swears they saw a rolling calf, but it was really ___.", "The speaker cut out at the dance. The only thing louder than the silence was ___.", "The selector stopped the music to big up ___.", "The neighbour promised a small gathering. Then came ___.", "The wedding was nice, but people are still talking about ___.", "The dance flyer promised \"free gate before 11\" and ___.", "The family WhatsApp group was peaceful until somebody posted ___.", "Voice note from Auntie: eleven minutes long, and all of it about ___.", "Granny learned to use the phone, and now she sends everybody ___.", "My cousin says he's an entrepreneur now. The business is ___.", "Nothing says \"I only called to check on you\" like ___.", "The light bill came, and suddenly everybody had a theory about ___.", "I went to the shop for bread and came back with ___. Mi can explain.", "The whole lane is quarrelling over ___.", "The man at the stoplight is selling phone chargers, cashews and ___.", "He said \"soon come.\" By the time he reached, we'd already dealt with ___.", "The light went off right in the middle of ___.", "Election time again, and both parties are promising ___.", "Champs final, last leg, and the anchor dropped the baton to grab ___.", "Grandpa is cussing the TV again, this time about ___.", "Mummy found ___ in my school bag, and the whole house went quiet.", "Every Christmas, Uncle tells the same story about ___.", "My first pay cheque went straight to ___.", "The directions were \"turn by the shop that used to be there,\" then look for ___.", "Every day bucket go a well, one day the bottom drop out. Today, the bottom was ___.", "Badmind people watching me, all because of ___.", "In my family, ___ is how we say sorry, and ___ is how we say I love you.", "Pastor preached about ___, then took up a second offering for ___.", "The barrel had ___ and ___, and not one thing I asked for.", "I traded ___ for ___, and I'd do it again.", "Granny's two rules: never trust ___, and always keep ___ in the house."], "reply": ["The oxtail bone Uncle marked with his initials", "Granny's belt, which has its own name", "An ice cream tub full of curry chicken", "The Tupperware Mummy wants back, with food in it", "Plastic still on the settee since 2009", "The good dishes nobody is allowed to touch", "The front room nobody is allowed to sit in", "Vicks VapoRub for fever, heartbreak and exam stress", "Bush tea strong enough to wake a duppy", "A kiss-teeth long enough to be a whole speech", "\"Yuh tink money grow pon tree?\"", "Granny hearing disrespect through a concrete wall", "Uncle's one good container, last seen at the cookshop", "The last dumpling and six silent claimants", "A fridge full of butter tubs with no butter", "A sweetie tin full of sewing things", "The remote control still in its plastic", "The cousin who brings empty containers to Christmas dinner", "An auntie taste-testing enough food to count as dinner", "The extension cord everybody swears they brought", "Grandma's curry goat recipe she refuses to write down", "School shoes that have to last three years", "A school uniform bought with three growth spurts included", "The good towels, saved for a visitor who never comes", "The church sister who says \"pray for them\" and gives full names", "Pastor's third offering for the building fund", "Granny singing louder than the whole choir", "A church hat with its own parking space", "A church testimony with a villain everybody can identify", "The \"last announcement\" entering its second half-hour", "A church fan doing the work of an air conditioner", "A pastor with a brand new Prado", "A ten-minute grace over cooling fried fish", "The Bible verse Mummy uses for every situation", "A missing collection plate, still under investigation", "Excelsior crackers and condensed milk at midnight", "The Tastee versus Juici patty argument", "A Christmas ham that cost more than the rent", "A Pepsi bottle full of homemade sorrel", "Rum cake soaked so long it needs ID", "Bully beef and rice at month end", "Scotch bonnet so hot it started preaching", "A dutch pot older than your parents", "The last festival in the bag", "Sky juice in a little plastic bag", "Stew peas with too much spinners", "A fried dumpling the size of a car tyre", "Bun and cheese at Easter and only Easter", "Hardo bread with butter thick like mattress", "Mannish water at a set-up", "Jerk chicken from a drum pan by the roadside", "A patty so hot it removes your foreign accent", "Two patties hidden inside one innocent coco bread", "The chicken foot nobody admits they're saving", "A pot of soup too big for the stove", "CXC results day silence", "Six distinctions and still getting cussed for the seventh", "The one CXC grade Mummy told the whole church about", "Bag juice and a bun from the tuck shop", "Grater cake and paradise plum from the shop", "The report card hidden under the Bible", "The teacher who remembers your mother's handwriting", "A prefect with too much power and a notebook", "The graduation suit shared by three cousins", "The cousin who only calls when his phone bill is due", "A remittance that \"ran out\" in two days", "The Western Union line on a Friday evening", "A partner banker posting motivational quotes", "A light bill bigger than your salary", "A cousin calculating your salary before saying hello", "The cousin charging a fee to fill out forms", "Asking for credit with a brand new phone in hand", "A PriceSmart receipt you need to sit down for", "The shop book that remembers your childhood debts", "A remittance screenshot as a love language", "The embassy line at four in the morning", "Church clothes for the visa interview", "A visa interview rehearsed harder than wedding vows", "A bank statement \"to show ties to Jamaica\"", "Swearing to the visa officer you love your job", "An auntie with a foreign accent after two weeks away", "Asking for oat milk in Half Way Tree", "A barrel with forty bottles of lotion and one tracksuit", "The suitcase scale revealing who really loves you", "A \"welcome home\" hug followed by a shopping list", "An airport pickup with a mystery detour", "A winter coat at Norman Manley in July", "Frozen coconut water leaking through the whole suitcase", "The packing list written by everybody except the traveller", "A coaster bus overtaking on a corner", "A route taxi named \"Mama's Blessing\"", "Washington Boulevard traffic at five o'clock", "A highway toll that costs more than the gas", "Fixing the car with a wire hanger and prayer", "A mechanic who says \"come back tomorrow\" for six months", "The horn that means every possible sentence", "A taxi conductor recruiting one more imaginary passenger", "The man selling everything at the Half Way Tree stoplight", "Rolling calf on the road home from the dance", "A duppy with a better work ethic than you", "Salt across the doorway, just in case", "The midnight noise that turned out to be goats", "The dog refusing to check the suspicious noise", "A dance that starts at 2 a.m. \"sharp\"", "A sound system louder than the church next door", "The selector pulling up the same tune for the fifth time", "Mummy dancing to lovers rock at the wedding", "A Nine Night with better food than the wedding", "A domino slam loud enough to wake the district", "Six-love in dominoes and no mercy", "A Ludo game that ended a friendship", "The neighbour's rooster crowing at 3 a.m.", "A mango tree the whole lane claims", "Running from the yard dog with a stolen mango", "A yard dog named Brownie, Rover or Bingo", "A goat acting like it pays property tax", "The neighbour's speaker visiting your living room", "The auntie who knows somebody at every office", "Jonkanoo frightening every child in the parish", "Champs with 30,000 screaming school pickney", "A Calabar versus KC argument at a wedding", "Running the anchor leg in borrowed spikes", "Grandpa cussing the umpire through the radio", "Believing the Reggae Boyz will qualify this time", "The neighbour coaching the 100m final through the TV", "A living-room committee overruling the Olympic judges", "A two-minute voice note that starts \"quick question\"", "A voice note: eleven seconds of breathing, then your full government name", "Auntie forwarding \"Breaking News\" from 2014", "A good morning message with roses and a Bible verse", "\"Mi soon come,\" meaning three to five business days", "\"Likkle more\" as a final goodbye", "Credit done and only one bar of signal", "A cracked phone held together with a rubber band", "JPS cutting the light in the middle of the match", "Water locked off while you're full of soap", "Both parties painting the same light pole different colours", "Two spoonfuls of rice and a lecture about portions", "A granny proverb that ends the argument on the spot", "A chair saved with one handbag and three warnings", "A rain shower that waited till the clothes went on the line", "Badmind neighbours counting your groceries", "\"Outside mi deh,\" said from the shower", "A hair appointment at nine that starts at one", "A Bible on the dashboard as the only insurance", "A free chicken giveaway that needed riot police", "A foreigner online rating our jerk two out of ten", "Everything you own in one scandal bag", "A diss track war over who is the greatest", "Two best friends falling out over the same white outfit"], "chatH": ["Pastor's wife caught him behind the church hall with ___.", "My man said he was at the gym. The gym was ___.", "The bed broke last night, and the whole lane knows it was because of ___.", "Uncle drank three cups of mannish water, and now ___.", "Auntie's secret to keeping a husband: good food, clean sheets and ___.", "The eulogy was going fine until the pastor said where the dead man was really going, because of ___.", "She said \"mi nuh easy.\" Then I found ___.", "Him send mi a picture of ___ and call it romance.", "Free chicken giveaway, and the line turned into a riot over ___.", "The deacon's phone connected to the church projector. On the screen: ___.", "Wah dat smell? Oh, dat a ___.", "Granny found my stash, confiscated it, and kept ___ for herself.", "Every baby in the district favva ___.", "Auntie told the pastor to kibba him yabba after he brought up ___.", "Two exes are airing everything on a podcast, starting with ___.", "My ex said we ended on good terms. The good terms were ___."], "chatR": ["Bumboclaat! Who left ___ in the dutch pot?", "Raasclaat! The police roadblock found ___ in the trunk.", "Bloodclaat! I sent ___ to the family WhatsApp group by mistake.", "My matey texted at 2 a.m.: \"Come now, and bring ___.\"", "Mi tell yuh three times already: ___ is not foreplay.", "The real reason Uncle walks funny since Christmas: ___.", "The dancehall queen's secret move is called ___.", "Sex tip from Auntie, who has buried three husbands: ___.", "Ganja in the corner, white rum on the table, and ___ in the back room.", "The walk of shame from the dance goes straight past ___.", "Mi did tink a love, but it was just ___ and white rum.", "The zinc fence between our yards is thin enough to hear ___.", "The short-time room behind the bar comes with a fan, one towel and ___.", "I knew the wedding was over when the groom's matey showed up with ___.", "I chopped scotch bonnet, forgot to wash my hands, and then ___.", "The DNA results came back at Christmas dinner, and the father is ___.", "Him seh him have big buddy. What him really have is ___.", "Dutty wine so hard she pulled ___.", "My cousin's baby father list now includes ___.", "My wife found my second phone. The contact saved as \"Mechanic\" was really ___.", "Two shots of white rum and every man in the bar admits to ___.", "Daggering on a moving taxi was fine until ___.", "Ladies love ___, but dem married to ___.", "Last night was ___ and white rum. This morning is ___ and regret.", "Pon di road him a ___, but inna di bedroom him a ___."], "replyH": ["A matey saved in the phone as \"Plumber\"", "A wandering hand at the church harvest", "A 3 a.m. \"yuh up?\" text from the deacon", "A \"business trip\" to Kingston with no business", "Bun so big it need its own oven", "A man with three phones and no job", "A text starting \"Wifey\" sent to the wrong woman", "A love bite shaped like the map of St. Elizabeth", "Hiding a hickey with Granny's face powder", "A baby that favva the neighbour", "A DNA test served with the Christmas ham", "Two baby mothers at the same christening", "Uncle's \"health tonic\" with a mysterious root in it", "Fish tea that \"puts lead in your pencil\"", "A wine so slow it should need a licence", "Wining on a stranger's matey at the dance", "A eulogy that announces exactly where the dead man is going", "The pastor's matey in the front pew with the biggest hat", "Gas so loud it stopped the domino game", "Bad belly on a coaster bus that doesn't stop", "The obituaries printed on your batty from yesterday's newspaper", "The nosy neighbour who knows who left your yard at 5 a.m.", "Drawers on the line for the whole lane to judge", "A \"headache\" every night until payday", "An auntie who brags about her \"stamina\"", "A wedding night interrupted by the matey", "A Friday \"quick drink\" that ended on Sunday", "White rum at 7 a.m. for \"medicinal purposes\"", "Still drunk from the Nine Night when the burial starts", "Weed smell in the church car park", "Granny catching your spliff and asking for a draw", "Weed brownies at the family reunion", "Batty rider shorts at a funeral", "A national team partying after another failed qualifier", "A bank glitch charging you for rides you never took", "Peeping through the louvres", "Busting your pants seam on the dancefloor in drawers that say \"Tuesday\" on a Saturday", "Your batty stuck in the plastic chair at the dance", "Bloodclaat mosquitoes at the worst possible moment", "Your man's \"cousin\" who calls him \"baby\"", "An apology voice note with the next woman coaching in the background"], "replyR": ["A bumboclaat that cleared the whole church", "\"Yuh madda!\" in the middle of a funeral", "Cussing so bad the pastor took notes", "Forgetting you chopped scotch bonnet before you went to pee", "A man losing his house over sweet pumpum", "Big buddy energy, small buddy results", "A buddy that only works after mannish water", "Daggering until the bed fell through the floor", "Telling Mummy the noise was the TV when the light was off since six", "Loud lovemaking through a zinc partition", "Making love on the mattress Mummy still keeps in plastic", "Dancing on the speaker box with no drawers", "Dance pants so tight the Holy Ghost can't get in", "A spliff rolled in a page from the hymn book", "Smoking ganja behind the church with the deacon", "Puking over the side of the Montego Bay party boat", "Waking up in Portmore with no idea how", "Uncle's \"Bible\" that is really a magazine", "Rice and peas, chicken and a quickie before church", "A quickie in the car during the Nine Night", "Your nudes syncing to the iPad Granny uses for church on Zoom", "A sex playlist that's all lovers rock", "A dutty wine that put somebody's back out", "Wining up on the wrong person's husband", "Bun given and bun received in the same week", "Catching your matey with your other matey", "A grown man crying over a stolen bag of weed", "Waking up after white rum with the sound system's name tattooed on you", "Your ex's name tattooed somewhere very private", "A fart in church so quiet you can hear it echo", "Messing your pants on the walk home from the dance", "Washing your private parts with white rum because of a \"rash\"", "A \"rash\" you're not telling Mummy about", "The clinic nurse who knows all your business", "Ninety free condoms from the clinic, and Uncle took them all", "Buying condoms from the shop where the cashier is Auntie's best friend", "Your girl's \"friend\" who's always there when you're at work", "A pastor with three girlfriends in the same choir", "A hand job in the back of a route taxi", "Granny's first bumboclaat, at age 84", "A wine so dirty the selector stopped the music", "Getting high and eating the whole Christmas ham", "Somebody's grandmother twerking on the bar counter", "A booty call during Bible study", "Peeing behind the speaker box at the dance", "A wet T-shirt contest at a Nine Night", "Blue pills smuggled in a barrel from foreign", "Grandpa mixing up his blue pills and his pressure tablets", "A threesome that turned into a domino tournament", "Forty seconds of love and two hours of bragging at the bar", "Faking it so the cricket could come back on", "Sitting on a stranger's lap in a full taxi, a little too long", "Uncle's Negril vacation girlfriend turning up at Christmas dinner", "Skinning out on the beach in Negril", "An outside child with your exact face", "A matey with better cooking than your wife"]};
-const EVERYBODY = DECK.chat.filter(c=>/^(Christmas at Granny's|Jamaicans in foreign will|The wedding was nice)/.test(c));
+const DECK = {"chat": ["Granny cure fi every sickness: ___.", "Mummy seh “wi have food a yaad.” Di food a yaad a ___.", "Text from Mummy, 6:02 a.m.: “Call mi. It concern ___.”", "Uncle a save ___ inna di freezer from before di last Olympics.", "Auntie seh “nobody nuh fi know.” By Sunday, Pastor a preach bout ___.", "Dem shoulda never gi ___ di church mic.", "Christmas a Granny yaad: ham, sorrel, rum cake and ___.", "Sunday dinner did nice till smaddy bring up ___.", "Barber spin di chair round, and di first ting mi see a ___.", "A mi turn fi draw partner. Di banker show up wid ___ instead.", "Domino table have one rule: nobody fi bring up ___ again.", "Visa officer look pon mi papers and seh, “Explain ___.”", "Mi cousin come back from foreign and now she cyaan manage ___.", "Jamaican inna foreign will miss a wedding, but dem never miss ___.", "Suitcase two pound over. Mummy woulda leave her passport before she leave ___.", "Friday evening Western Union line, and di man inna front a mi a send money fi ___.", "Taxi man seh “one more can fit,” and now mi siddung beside ___.", "Half Way Tree traffic stop dead, all cause a ___.", "Nine Night did quiet-quiet till smaddy bring out ___.", "Granny put salt cross di doorway fi keep out duppy and ___.", "Di whole district swear dem see rolling calf, but a did ___.", "Di wedding did nice, but people still a talk bout ___.", "Voice note from Auntie: eleven minute long, and di whole ting bout ___.", "Mi cousin seh him a entrepreneur now. Di business? ___.", "Mi go a shop fi bread and come back wid ___. Mi can explain.", "Him seh “soon come.” By di time him reach, wi done deal wid ___.", "Light gone right inna di middle a ___.", "Champs final, last leg, and di anchor drop di baton fi grab ___.", "Mummy find ___ inna mi school bag, and di whole house go quiet.", "Mi first pay go straight pon ___.", "Every day bucket go a well, one day di bottom drop out. Today di bottom a ___.", "Inna mi family, ___ a how wi seh sorry, and ___ a how wi seh mi love yuh.", "Pastor preach bout ___, then tek up second offering fi ___.", "Di barrel have ___ and ___, and nuh one ting mi did ask fi.", "Mi trade ___ fi ___, and mi woulda do it again.", "Granny two rule: never trust ___, and always keep ___ inna di house.", "Sumfest night three, and di ting everybody still a talk bout a ___.", "JUTC bus late again. Driver seh a ___ hold him up.", "Rebel Salute: no meat, no alcohol, and somehow still ___.", "Not even Usain Bolt coulda outrun ___.", "Beenie and Bounty finally agree pon one ting: ___.", "Shelly-Ann change her hair colour again, dis time fi match ___.", "Sean Paul had to translate ___ fi di foreigners.", "Miss Lou would write a whole poem bout ___.", "Koffee should write a “Toast” fi ___.", "Bolt eat pure chicken nuggets inna Beijing. Mi survive pon ___.", "Merlene Ottey still a run at 52, and mi still a wait pon ___.", "Not even a Shaggy song coulda explain ___.", "Ding Dong just drop a new dance name ___.", "Grace Jones walk in, see ___, and walk right back out.", "Scornful dawg nyam dirty pudding. Mi cousin swear she would never touch ___. Look pon her now.", "Wah sweet a mout hot a belly. Uncle find dat out after ___.", "Cock mout kill cock. Pastor did a go good till him start talk bout ___.", "Chicken merry, hawk deh near. Di party did nice till ___ walk in.", "Yuh shake man hand, but yuh nuh shake him heart. Mi find dat out when mi lend him ___.", "Dawg nuh howl if him have bone. Uncle quiet tonight cause him have ___.", "Long run, short ketch. Mummy finally find out bout ___.", "Duppy know who fi frighten. Fi mi, him never need a bedsheet. Him just need ___.", "Jacks Hill party: one glass a wine, soft jazz and ___.", "Please tell security you’re here to see ___.", "Inna Norbrook, even di dawg dem have ___.", "Di money man finally pay fi someting wid him own money: ___.", "Before mi reach di corner, three people already know seh ___.", "Dance inna Tivoli nuh done till sunrise, and di only ting weh can stop it a ___.", "Miss Pearl inna di lane know everybody business, but she nuh know bout ___ yet.", "Uptown girl reach her first dance inna Waterhouse. First ting she seh: “___.”", "Money man pull up a di dance inna him Prado, and di selector big him up fi ___.", "Barbican cousin come a Sunday dinner inna Spanish Town and bring ___ like it can feed twelve.", "One pickney from Cherry Gardens, one from di lane, and di two a dem agree pon one ting: ___.", "Ghetto gyal get invite to di Red Hills house party. She bring ___.", "Ghetto gyal tek over di uptown boardroom wid ___."], "chatH": ["Pastor wife ketch him behind di church hall wid ___.", "Mi man seh him did deh a gym. Tell mi why mi find him wid ___.", "Di bed bruk last night, and di whole lane know a ___ cause it.", "Uncle drink three cup a mannish water, and now ___.", "Auntie secret fi keep a husband: good food, clean sheet and ___.", "She seh “mi nuh easy.” Then mi find ___.", "Him send mi a picture of ___ and call it romance.", "Deacon phone connect to di church projector. Pon di screen: ___.", "Granny find mi stash, tek it weh, and keep ___ fi herself.", "Every baby inna di district favva ___.", "Mi ex seh wi end pon good terms. Di good terms: ___.", "Dream Weekend inna Negril, and Mummy tink mi deh a ___.", "Him a gyalis, but even him draw di line at ___.", "Shaggy teach wi one ting: when dem ketch yuh wid ___, seh it wasn’t you.", "Spice carry a donkey to Sting fi her rival. Mi carrying ___ fi mi wutless ex.", "Masicka and Tommy Lee still a argue who a di GOAT. Mi family a argue bout ___.", "Ole fire stick easy fi ketch. Mi ex just text mi: “Remember ___?”", "Beverly Hills man reach a dance inna Jungle fi di first time. First ting him protect: ___."], "chatR": ["Bumboclaat! A who lef ___ inna di dutch pot?", "Raasclaat! Police roadblock find ___ inna di boot.", "Bloodclaat! Mi send ___ inna di family WhatsApp group by mistake.", "Mi matey text mi 2 a.m.: “Come now, and bring ___.”", "Mi tell yuh three times already: ___ a nuh foreplay.", "Di real reason Uncle a walk funny since Christmas: ___.", "Sex tip from Auntie, who bury three husband: ___.", "Ganja inna di cawna, white rum pon di table, and ___ inna di back room.", "Mi did tink a love, but it was just ___ and white rum.", "Di zinc fence between wi yaad thin enough fi hear ___.", "Short-time room behind di bar come wid a fan, one towel and ___.", "Mi chop scotch bonnet, forget fi wash mi hand, and then ___.", "DNA result come back a Christmas dinner, and di fadda a ___.", "Him seh him have big buddy. Wah him really have a ___.", "Dutty wine so hard she pull ___.", "Mi cousin baby fadda list now include ___.", "Mi wife find mi second phone. Di number save as “Mechanic” a really ___.", "Daggering pon a moving taxi did nice till ___.", "Ladies love ___, but dem married to ___.", "Last night a ___ and white rum. Dis morning a ___ and regret.", "Pon di road him a ___, but inna di bedroom him a ___.", "Even Usain Bolt cyaan outrun di bumboclaat smell a ___.", "Too much siddung bruk breeches. Too much ___ bruk di bed."], "reply": ["Di oxtail bone weh Uncle mark", "Granny belt weh have a name", "Ice cream bucket full a curry chicken", "Mummy Tupperware, come back wid food", "Plastic pon di settee from 2009", "Di good plate dem nobody fi touch", "Di front room weh nobody ever siddung", "Vicks fi fever, heartbreak and exam", "Bush tea weh wake up duppy", "A kiss-teeth long like sermon", "\"Yuh tink money grow pon tree?\"", "Granny hear back-chat tru di wall", "Uncle one good container, gone a cookshop", "Di last dumpling and six bad-eye", "Butter pan full a everyting but butter", "Sweetie tin full a needle and thread", "Di remote still inna di plastic", "Cousin weh bring empty container a Christmas", "Auntie “jus a taste” di whole pot", "Di extension cord everybody seh dem bring", "Granny curry goat, recipe inna her head", "School shoes weh fi last three year", "Uniform big enough fi grow inna", "Di good towel fi visitor weh never come", "Church sista “praying” wid full name", "Pastor third offering fi di building fund", "Granny a out-sing di whole choir", "Church hat weh need it own parking", "Testimony weh everybody know di villain", "Di “last announcement,” half an hour later", "Church fan a work like AC", "Pastor inna brand new Prado", "Ten-minute grace, fry fish a cool", "Mummy one Bible verse fi everyting", "Collection plate gone missing, investigation still a gwaan", "Excelsior and condense milk at midnight", "Di Tastee or Juici war", "Christmas ham dearer than di rent", "Sorrel inna Pepsi bottle", "Rum cake weh need ID", "Bully beef and rice, month end", "Scotch bonnet so hot it a preach", "Dutch pot older than yuh madda", "Di last festival inna di bag", "Sky juice inna likkle plastic bag", "Stew peas wid too much spinners", "Fry dumpling big like car tyre", "Bun and cheese, Easter one time", "Hardo bread, butter thick like mattress", "Mannish water a di set-up", "Drum pan chicken by di roadside", "Patty so hot yuh accent drop", "Two patty inna one coco bread", "Chicken foot weh nobody a save", "Saturday soup too big fi di stove", "Di house quiet-quiet pon CXC day", "Six distinction and still a get cuss", "Di one CXC grade di whole church know", "Bag juice and bun from tuck shop", "Grater cake and paradise plum", "Report card hide under di Bible", "Teacher weh know yuh madda handwriting", "Prefect wid notebook and too much power", "One graduation suit, three cousin", "Cousin weh only call when bill due", "Remittance done inna two days", "Western Union line pon a Friday", "Partner banker a post motivation", "Light bill bigger than yuh pay", "Cousin a count yuh pay before hello", "Cousin a charge fi fill out form", "Begging trust wid brand new phone", "PriceSmart receipt weh mek yuh siddung", "Di shop book weh never forget", "Remittance screenshot fi seh mi love yuh", "Embassy line from four a clock", "Church clothes fi di visa interview", "Visa interview practise more than wedding vow", "Bank statement “fi show ties to Jamaica”", "Swear to visa man yuh love yuh work", "Auntie twang after two week a foreign", "Asking fi oat milk inna Half Way Tree", "Barrel: forty lotion, one tracksuit", "Suitcase scale weh show who love yuh", "“Welcome home” hug, then di shopping list", "Airport pickup wid a “likkle stop”", "Winter coat a Norman Manley inna July", "Coconut water leak out inna suitcase", "Packing list from everybody but yuh", "Coaster a overtake pon corner", "Route taxi name “Mama Blessing”", "Washington Boulevard traffic, five a clock", "Highway toll dearer than di gas", "Car fix wid wire hanger and prayer", "Mechanic “tomorrow” fi six month", "Taxi horn weh mean everyting", "Conductor a seh “one more can fit”", "Stoplight man a sell everyting", "Rolling calf pon di road home", "Duppy weh work harder than yuh", "Salt cross di doorway, just in case", "Midnight noise did just a goat", "Di dog weh fraid fi go look", "Dance start two a clock “sharp”", "Sound system out-shout di church", "Selector pull up di tune fifth time", "Mummy a rock to lovers rock", "Nine Night food betta than di wedding", "Domino slam wake up di district", "Six-love, no mercy", "Ludo game weh end friendship", "Neighbour rooster a crow three a clock", "Mango tree di whole lane a claim", "Tief mango and a vex dog", "Yaad dog name Brownie", "Goat a gwaan like landlord", "Neighbour speaker inna yuh living room", "Auntie weh know smaddy everywhere", "Jonkanoo a frighten every pickney", "Champs: 30,000 pickney a bawl", "Calabar versus KC argument a di wedding", "Anchor leg inna borrow spikes", "Grandpa a cuss di umpire tru radio", "Reggae Boyz “dis time fi sure”", "Neighbour a coach di 100m tru TV", "Living-room committee a overrule di Olympic judge dem", "Two-minute voice note: “quick question”", "Voice note: breathing, then yuh full name", "Auntie a forward “Breaking News” from 2014", "Good morning wid roses and Psalms", "\"Mi soon come,\" meaning three to five business days", "\"Likkle more\" as a final goodbye", "Credit done and one bar a signal", "Bruk phone hold up wid rubber band", "JPS tek di light inna di match", "Wata lock off, yuh full a soap", "Green and orange pon di same light pole", "Two spoon a rice and a lecture", "Granny proverb weh end di argument", "Chair save wid one handbag", "Rain weh wait till clothes pon line", "Badmind neighbour a count yuh grocery", "“Outside mi deh,” while him still inna di shower", "Nine a clock hair appointment, start at one", "Bible pon di dashboard as insurance", "Free chicken giveaway turn riot", "Foreigner online gi wi jerk two outa ten", "Everyting yuh own inna one scandal bag", "Clash fi who a di greatest", "Two bestie, same all-white outfit", "Boston jerk pork wrap inna foil", "Devon House ice cream line", "Hellshire fry fish and festival", "Coronation Market pon a Saturday", "Portmore toll at rush hour", "Mandela Highway when rain fall", "Sumfest sunrise set", "Sting pon Boxing Day", "Clarks wid di tag still deh pon it", "Red Stripe and a box food", "Wray and Nephew overproof", "Emancipendence flag pon every car", "Di lightning bolt pose after Ludo", "A clash weh end inna hug", "Gyalis wid one phone charger", "A “yuh happen” outfit", "“Dat sof”", "Mandem a pree yuh plate", "Boasy pickney wid new phone", "“Nawmal, a lie?”", "A big bly from di police", "Mumu man wid big plan", "Grandpa thinking him a Usain Bolt", "Beenie and Bounty pon di same stage", "Shelly-Ann new hair colour", "Sean Paul a translate fi foreigners", "Bob Marley poster inna every tourist shop", "Ity and Fancy Cat judging yuh audition", "A Miss Lou poem fi every argument", "Di barrel reach before di person who send it", "Route taxi always have room fi one more", "Granny good plate dem fi company, and yuh nuh company", "Doing di Bolt pose after yuh reach di bus first", "Usain Bolt challenge yuh to a race inna slippers", "Pocket Rocket speed when Mummy seh dinner ready", "Elephant Man a teach Granny new dance", "A prescription from Beenie Man, di Doctor", "Bounty Killer reviewing yuh mixtape", "Shenseea singing at yuh graduation", "Chronixx playing at di church harvest", "Leon Bailey dribbling round Auntie inna di kitchen", "Practising yuh Miss World wave like Toni-Ann", "Talking bout France ’98 like it happen last week", "Scornful dawg nyam dirty pudding", "Rockstone a river bottom nuh feel sun hot", "Big blanket mek man sleep late", "Patient man ride donkey", "Cry-cry pickney never have him right", "A nuh one day monkey want wife", "Uptown girl weh seh “mi cyaan talk patois” inna perfect patois", "Uptown money man wid one Range and three business pon di card, still a borrow toll money", "Uptown girl weh never tek bus but know every brunch spot from Kingston to MoBay", "Uptown auntie weh call jerk chicken “grilled”", "Money man weh tip wid him business card", "Uptown wedding wid champagne tower and no rice and peas", "Ghetto gyal: wig laid, nails done, rent pay early. Nuh test her", "Ghetto gyal wid Brazilian hair and a Sagicor account", "Ghetto money man wid chain heavy so, and everybody owe him a likkle someting", "Yaad man weh fix anyting wid one piece a wire", "Ghetto gyal bring her own speaker to di bus stop", "Lane auntie weh know yuh business before yuh know it", "Ghetto youth wid fresh trim every three days", "Stush cousin weh come from foreign fi two weeks and suddenly cyaan manage di pepper", "Pickney weh answer back inna Granny house", "Auntie a reheat di same pot fi di fourth day", "Neighbour weh borrow yuh ladder since 2016", "Di “family friend” everybody call Uncle", "Fruit a soak inna rum from August fi Christmas", "Di gate weh need a special lift fi open", "Pastor weh preach till di rice bun", "Di one fan di whole house a fight fi", "Uncle sleep wid di remote inna him hand", "Cousin weh show up only when di curry goat ready", "Spanish Town taxi man a play gospel and a drive like devil", "Every auntie a claim she raise yuh", "Church bus weh need push-start every Sunday", "JUTC driver stop fi buy breakfast pon Constant Spring Road", "Mummy seh “go look,” and it deh right deh"], "replyH": ["Matey save inna phone as “Plumber”", "Hand a wander at church harvest", "Deacon “yuh up?” text, 3 a.m.", "“Business” trip a Kingston", "Bun so big it need it own oven", "Man wid three phone, no work", "“Wifey” text to di wrong ooman", "Love bite shape like St. Elizabeth", "Hiding di mark wid Granny face powder", "Baby weh favva di neighbour", "DNA result wid di Christmas ham", "Two baby madda, one christening", "Uncle roots tonic", "Fish tea fi “strength”", "Wine so slow it need licence", "Wining pon smaddy else matey", "Eulogy weh seh weh him a go", "Pastor matey, front pew, big hat", "Fart so loud di domino stop", "Bad belly pon coaster weh nah stop", "Yesterday obituary print pon yuh batty", "Fass neighbour know who lef yuh yaad", "Drawers pon line fi di whole lane", "“Headache” every night till payday", "Auntie a brag bout her “stamina”", "Matey bruk up di wedding night", "Friday “one drink” done Sunday", "White rum seven a clock “fi medicine”", "Still drunk from Nine Night at di burial", "Weed smell inna di church car park", "Granny ketch yuh spliff, ask fi a draw", "Ganja brownie a di family reunion", "Batty rider a di funeral", "National team a party after dem lose", "Bank charge yuh fi taxi yuh never tek", "Peeping tru di louvre", "Seam bus’, Tuesday drawers pon Saturday", "Batty stuck inna plastic chair", "Bloodclaat mosquito at di worst time", "Yuh man “cousin” weh call him baby", "Sorry voice note, next gyal a coach", "Bashy outfit fi Nine Night", "Beenie Man explaining doubles to a Trini", "Ninja Man energy fi collect yuh partner money", "Bounty Killer rating yuh bedroom playlist", "Money man wid one Benz and three baby madda", "Yard don nephew: loudest man a di dance, first fi run when di music stop sudden", "Smaddy husband a “choir practice” every night", "Uncle a wine pon di DJ at di christening", "Pastor a check out di new church sista", "Two ex at di same Nine Night", "Dance outfit weh need two people fi zip", "Bruk pocket man a buy round fi di whole bar", "Auntie a flirt wid di mechanic fi a discount", "Radio dedication fi di wrong gyal", "Man weh seh “mi nuh jealous” and check yuh phone", "Granny a tell yuh how she ketch Grandpa", "Jeans so tight yuh cyaan siddung a di wedding", "Wash belly pickney weh everybody spoil", "Gyal weh wine pon yuh, then ask fi taxi fare"], "replyR": ["Bumboclaat weh clear out di church", "“Yuh madda!” inna di middle a funeral", "Cuss so bad Pastor tek notes", "Chop scotch bonnet, then go pee", "Lose di house over sweet pumpum", "Big buddy energy, small buddy results", "Buddy weh only work after mannish water", "Daggering till di bed bruk tru di floor", "Blame di noise pon TV inna blackout", "Loud loving tru a zinc partition", "Loving pon Mummy plastic mattress", "Pon di speaker box, no drawers", "Pants so tight Holy Ghost cyaan get in", "Spliff roll inna hymn book page", "Ganja behind church wid di deacon", "Vomit off di Mobay party boat", "Wake up inna Portmore, nuh know how", "Uncle “Bible” weh a really magazine", "Rice and peas, chicken and a quickie", "Quickie inna di car a di Nine Night", "Yuh nudes pon Granny church iPad", "Bedroom playlist: all lovers rock", "Dutty wine weh put out smaddy back", "Wining pon di wrong ooman husband", "Gi bun and get bun same week", "Ketch yuh matey wid yuh nex matey", "Big man a bawl over tief weed", "Sound system tattoo from white rum", "Yuh ex name tattoo somewhere private", "Church fart so quiet it echo", "Mess yuhself pon di way from dance", "White rum pon di “rash”", "Di “rash” Mummy cyaan know bout", "Clinic nurse weh know all yuh business", "Uncle tek all ninety free condom", "Buy condom from Auntie bestie shop", "Yuh gyal “fren” while yuh a work", "Pastor wid three gyal inna one choir", "A hand job inna route taxi", "Granny first bumboclaat, age 84", "Wine so dutty di selector stop di music", "High and nyam di whole Christmas ham", "Smaddy granny a wine pon bar counter", "Link call inna Bible study", "Tek a piss behind di speaker box", "Dancehall queen contest a di Nine Night", "Blue pill inna barrel from foreign", "Grandpa mix up blue pill and pressure tablet", "Threesome turn domino tournament", "Forty second a loving, two hour a brag", "Faking it fi cricket come back on", "Stranger lap inna full taxi, too long", "Uncle Negril holiday matey at Christmas", "Skinning out pon Negril beach", "Outside child wid yuh exact face", "Matey cook betta dan wifey", "A raasclaat Shaggy excuse when she find di receipt", "Lady Saw tune pon di church PA system", "A Ding Dong dance yuh cyaan do sober", "Sand inna places weh sand nuh fi reach", "Loving so loud di dog start bark", "Condom bruk and a prayer", "Wife find di hotel receipt from Ochi", "Morning-after pill and a patty", "Yuh one-night stand a read di vows", "Granny new man half her age", "Drawers lef inna smaddy else car", "Bumboclaat hangover a church", "Quickie behind di sound system", "Three baby madda, one WhatsApp group", "Grandpa a brag bout him body count", "Big buddy, no work, no plan"]};
+const EVERYBODY = DECK.chat.filter(c=>/^(Christmas at Granny's|Christmas a Granny yaad|Jamaicans in foreign will|Jamaican inna foreign will|The wedding was nice|Di wedding did nice)/.test(c));
 const DUPPY = "__DUPPY__";
 const HEAT = {family:{chat:DECK.chat,reply:DECK.reply},mixed:{chat:DECK.chat.concat(DECK.chatH,DECK.chatR),reply:DECK.reply.concat(DECK.replyH,DECK.replyR)},dark:{chat:DECK.chatH.concat(DECK.chatR),reply:DECK.replyH.concat(DECK.replyR)}};
 const CHEEKY = new Set(DECK.chatH.concat(DECK.replyH));
@@ -158,19 +209,36 @@ const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const blanks = c => (c.match(/___/g)||[]).length;
+/* Most rounds before any card can come back, worst case: every pick-2 Chat lands early,
+   every player uses their one swap, Everybody chats (one phone, Yaad Style) have the whole table play. */
+function maxRounds(heat,mode,P,hand,phone){
+  const D=HEAT[heat]||HEAT.mixed;const chats=phone?D.chat.filter(c=>!EVERYBODY.includes(c)):D.chat;
+  const C=chats.length,k=chats.filter(c=>blanks(c)>1).length,e=(!phone&&mode==="yaad")?chats.length-chats.filter(c=>!EVERYBODY.includes(c)).length:0;
+  const R=D.reply.length+(heat==="family"?0:5);
+  const plays=mode==="granny"||mode==="clash"?2:Math.max(1,P-1);
+  const start=mode==="granny"?2*(hand+3)+2:P*(hand+1);
+  let r=0;while(r<C){const n=r+1;if(start+plays*(n+Math.min(n,k))+2*Math.min(n,e)>R)break;r=n}
+  return Math.max(1,r);
+}
+const oneMax=()=>maxRounds(setup.heat,setup.mode,Math.max(3,setup.names.filter(x=>x.trim()).length),setup.hand,false);
 const KEEP = /^(Granny|Grandma|Grandpa|Mummy|Uncle|Auntie|Excelsior|Vicks|CXC|JPS|Jonkanoo|Champs|Washington|PriceSmart|Western|Beres|Shelly|Norman|Half Way|"|Mi |Yuh)/;
-const fit = (t,start) => start||KEEP.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
+const PROPER = /^(Beenie|Bob|Boston|Bounty|Calabar|Chronixx|Clarks|Coronation|Devon|Elephant Man|Emancipendence|Hellshire|Ity|Lady Saw|Leon|Mandela|Ninja Man|Pocket Rocket|Portmore|Sean Paul|Shenseea|Sting|Sumfest|Usain|Wray|Christmas|Friday|Saturday|Sunday|National|Spice|Shaggy|Koffee|Masicka|Grace Jones|Toni-Ann|Merlene|Ding Dong|Bolt|Negril|Kingston|Miss Lou|Holy Ghost|God|Jesus|Mandem)\b/;
+const fit = (t,start) => start||KEEP.test(t)||PROPER.test(t)||/^\S[A-Z]/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
 function compose(chat, texts){
   let i=0;
   return esc(chat).replace(/___/g,(m,off)=>{const t=texts[i++]||"___";const start=off===0||/[.:?!]\s*$/.test(chat.slice(0,off))&&!/:\s*$/.test(chat.slice(0,off));return '<b class="fill">'+esc(fit(t,start))+'</b>'});
 }
+const plain=(chat,texts)=>{let i=0;return String(chat).replace(/___/g,()=>texts[Math.min(i++,texts.length-1)]||"___")};
+const lolBtn=(attr,on)=>`<button class="lol" ${attr} aria-pressed="${!!on}" aria-label="Mark as funny">${on?"Funny ✓":"Funny"}</button>`;
 const chatHTML = c => esc(c).replace(/___/g,'<span class="blank"></span>');
 const app = document.getElementById('app');
 let lastScr=null;
 const buzz = ms => {try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate?.(ms)}catch(e){}};
 const saved = store.get('cg-setup',{names:["Nick","Shann","Marlon","Kemar"],mode:"yaad",hand:7,laps:2});
 let S = null;
-let setup = Object.assign({names:[],mode:"yaad",hand:7,laps:2,heat:"mixed",play:"one",me:""},saved);
+let setup = Object.assign({names:[],mode:"yaad",hand:7,laps:2,rounds:10,heat:"mixed",play:"one",me:""},saved);
+if(setup.heat==="family"||!HEAT[setup.heat])setup.heat="mixed";
+if(!(setup.rounds>=1&&setup.rounds<=200))setup.rounds=10;
 let ui = {sel:[],swap:false,duppy:"",rev:0,crowd:{}};
 const fb = store.get('cg-feedback',{});
 
@@ -183,15 +251,15 @@ function newGame(){
     S.teams=[{name:"Team Ackee",members:[],score:0,pull:1,hand:[]},{name:"Team Saltfish",members:[],score:0,pull:1,hand:[]}];
     rest.forEach((p,i)=>S.teams[i%2].members.push(p.name));
     S.teams.forEach(t=>t.hand=draw(S.hand+3));
-    S.total = 6*S.laps;
+    S.total = Math.min(setup.rounds,oneMax());
   } else {
     S.players.forEach(p=>p.hand=draw(S.hand));
-    if(S.mode==="clash"){S.queue=S.players.map((p,i)=>i);S.total=S.players.length*S.laps}
-    else S.total=S.players.length*S.laps;
+    if(S.mode==="clash"){S.queue=S.players.map((p,i)=>i);S.total=Math.min(setup.rounds,oneMax())}
+    else S.total=Math.min(setup.rounds,oneMax());
   }
   startRound();
 }
-function draw(n){const out=[];for(let i=0;i<n;i++){if(!S.reply.length)S.reply=shuffle(pool().reply.concat(duppies()));out.push(S.reply.pop())}return out}
+function draw(n){const out=[];for(let i=0;i<n;i++){if(!S.reply.length){const held=new Set([].concat(out,...(S.players||[]).map(p=>p.hand||[]),...(S.teams||[]).map(t=>t.hand||[])));S.reply=shuffle(pool().reply.filter(c=>!held.has(c)).concat(duppies()))}out.push(S.reply.pop())}return out}
 function startRound(chat){
   if(!S.chat.length)S.chat=shuffle(pool().chat);
   const c = chat||S.chat.pop();
@@ -200,7 +268,7 @@ function startRound(chat){
   else if(S.mode==="yaad"){R.selector=S.round%S.players.length;R.order=S.players.map((p,i)=>i).filter(i=>R.everybody||i!==R.selector)}
   else if(S.mode==="clash"){R.order=[S.queue[0],S.queue[1]];R.selector=-1}
   else {R.selector=0;R.order=[0,1]}
-  S.R=R;S.screen="read";ui={sel:[],swap:false,duppy:"",rev:0,crowd:{}};render();
+  S.liked=S.liked||{};S.played=S.played||[];S.R=R;S.screen="read";ui={sel:[],swap:false,duppy:"",rev:0,crowd:{}};render();
 }
 const actor = i => S.mode==="granny"?S.teams[i]:S.players[i];
 
@@ -221,7 +289,7 @@ function render(){
 function top(right){return `<div class="top"><span class="brand">Big Up</span>${right?`<span class="pill">${right}</span>`:""}</div>`}
 function vSetup(){
   const m=setup.mode;
-  return `${top("Playtest deck v3 · open")}
+  return `${top("Playtest deck v5 draft · open")}
   <h1>Jamaican card game</h1>
   <div class="fan deal" aria-hidden="true">
     <div class="card chat">Granny's cure for absolutely everything: <span class="blank"></span><span class="tag">Chat</span></div>
@@ -237,18 +305,18 @@ function vSetup(){
   <div class="panel"><h2 style="margin-top:0">Mode</h2><div class="chips">
     ${[["yaad","Yaad Style","Selector rotates"],["clash","Sound Clash","Head to head, table votes"],["granny","Granny Rules","One judge, two teams"]].map(([k,t,s])=>`<button class="chip" data-mode="${k}" aria-pressed="${m===k}">${t}<small>${s}</small></button>`).join("")}
   </div></div>
-  <div class="panel"><h2 style="margin-top:0">Heat</h2><div class="chips">${[["family","Family","Clean, Granny can play"],["mixed","Mixed","Clean, cheeky and raw"],["dark","After Dark","Cheeky and raw only"]].map(([k,t,s])=>`<button class="chip" data-heat="${k}" aria-pressed="${setup.heat===k}">${t}<small>${s}</small></button>`).join("")}</div></div>
+  <div class="panel"><h2 style="margin-top:0">Heat</h2><div class="chips">${[["mixed","Full deck","Including After Dark"],["dark","After Dark only","Cheeky and raw"]].map(([k,t,s])=>`<button class="chip" data-heat="${k}" aria-pressed="${setup.heat===k}">${t}<small>${s}</small></button>`).join("")}</div></div>
   <div class="panel"><div class="row"><span style="font-weight:700;min-width:6.5em">Hand size</span><div class="chips">${[5,7].map(n=>`<button class="chip" data-hand="${n}" aria-pressed="${setup.hand===n}">${n} cards</button>`).join("")}</div></div>
-  <div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Length</span><div class="chips">${[[1,"Quick"],[2,"Full"]].map(([n,t])=>`<button class="chip" data-laps="${n}" aria-pressed="${setup.laps===n}">${t}<small>${n===1?"once round":"twice round"}</small></button>`).join("")}</div></div></div>
+  <div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Rounds</span><div class="stepper"><button class="chip" data-rstep="-1" aria-label="Fewer rounds">−</button><b id="rcount" aria-live="polite">${Math.min(setup.rounds,oneMax())}</b><button class="chip" data-rstep="1" aria-label="More rounds">+</button></div></div><p class="note" style="margin:6px 0 0">Up to ${oneMax()} rounds for ${Math.max(3,setup.names.filter(x=>x.trim()).length)} players before any card comes back.</p></div>
   <div class="bar"><button class="btn ghost small" id="rules">How to play</button><button class="btn" id="go">Deal</button></div>`}`;
 }
 function vManySetup(){
   const h=store.get('cg-host',null);const resume=h&&h.code&&h.phase!=="end";
   return `<div class="panel"><h2 style="margin-top:0">Your name</h2><input type="text" id="me" value="${esc(setup.me)}" placeholder="Name the table will see" maxlength="16" aria-label="Your name"></div>
   <div class="panel"><h2 style="margin-top:0">Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Room code"><button class="btn small" id="join">Join</button></div><p class="note" style="margin:8px 0 0">Get the code from the host's phone.</p></div>
-  <div class="panel"><h2 style="margin-top:0">Or host it</h2><div class="chips">${[["family","Family","Clean"],["mixed","Mixed","Clean, cheeky, raw"],["dark","After Dark","Cheeky and raw"]].map(([k,t,s])=>`<button class="chip" data-heat="${k}" aria-pressed="${setup.heat===k}">${t}<small>${s}</small></button>`).join("")}</div>
+  <div class="panel"><h2 style="margin-top:0">Or host it</h2><div class="chips">${[["mixed","Full deck","Including After Dark"],["dark","After Dark only","Cheeky and raw"]].map(([k,t,s])=>`<button class="chip" data-heat="${k}" aria-pressed="${setup.heat===k}">${t}<small>${s}</small></button>`).join("")}</div>
   <div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Hand size</span><div class="chips">${[5,7].map(n=>`<button class="chip" data-hand="${n}" aria-pressed="${setup.hand===n}">${n} cards</button>`).join("")}</div></div>
-  <div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Length</span><div class="chips">${[[1,"Quick"],[2,"Full"]].map(([n,t])=>`<button class="chip" data-laps="${n}" aria-pressed="${setup.laps===n}">${t}<small>${n===1?"once round":"twice round"}</small></button>`).join("")}</div></div>
+  
   <p class="note" style="margin:10px 0 0">The host's phone runs the game. Everyone plays their hand on their own phone, and the Selector reads out loud.</p></div>
   <div class="bar"><button class="btn ghost small" id="rules">How to play</button>${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn" id="host">Host a game</button></div>`;
 }
@@ -293,8 +361,8 @@ function vHand(){
   const hasDuppy = ui.sel.some(i=>a.hand[i]===DUPPY);
   return `${top(esc(a.name))}<div class="stage" style="justify-content:flex-start">
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px">${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span></div>
-  <div class="note">${ui.swap?"Tap the card you want to swap.":R.need>1?`Pick ${R.need} in order.`:"Tap a Reply. Swipe for more."}</div>
-  <div class="hand deal ${ui.swap?"swap":""}">${a.hand.map((c,i)=>{const k=ui.sel.indexOf(i);return `<button class="card reply ${c===DUPPY?"duppy":""} ${k>-1?"sel":""}" data-card="${i}" style="animation-delay:${i*45}ms">${c===DUPPY?"Duppy. Write your own Reply, six words max.":esc(c)}<span class="tag">${c===DUPPY?"Duppy":"Reply"}</span>${k>-1&&R.need>1?`<span class="num">${k+1}</span>`:""}</button>`}).join("")}</div>
+  <div class="note">${ui.swap?"Tap the card you want to swap.":R.need>1?`Pick ${R.need} in order.`:"Tap a Reply. Swipe for more."} Tap Funny on any card that makes you laugh.</div>
+  <div class="hand deal ${ui.swap?"swap":""}">${a.hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===DUPPY?"duppy":""} ${k>-1?"sel":""}" data-card="${i}" style="animation-delay:${i*45}ms">${c===DUPPY?"Duppy. Write your own Reply, six words max.":esc(c)}<span class="tag">${c===DUPPY?"Duppy":"Reply"}</span>${k>-1&&R.need>1?`<span class="num">${k+1}</span>`:""}</button>`;return c===DUPPY?card:`<div class="hc">${card}${lolBtn(`data-like="${i}"`,(S.liked[c]||[]).includes(a.name))}</div>`}).join("")}</div>
   ${hasDuppy?`<input type="text" id="duppy" maxlength="60" placeholder="Your Reply, six words max" value="${esc(ui.duppy)}" aria-label="Your own Reply">`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="pull" ${a.pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${a.pull?"":" used"}`}</button><button class="btn" id="play" ${ready?"":"disabled"}>Play it</button></div>`;
@@ -308,13 +376,13 @@ function vReveal(){
   const R=S.R,s=R.subs[ui.rev];
   return `${top(`Reply ${ui.rev+1} of ${R.subs.length}`)}<div class="stage">
   <div class="card combo flip" data-k="${ui.rev}">${compose(R.chat,s.texts)}<span class="tag">Chat + Reply</span></div>
-  <button class="crowd" data-crowd="${ui.rev}" aria-pressed="${!!ui.crowd[ui.rev]}">Crowd big up</button></div>
+  <button class="crowd" data-crowd="${ui.rev}" aria-pressed="${!!ui.crowd[ui.rev]}">${ui.crowd[ui.rev]?"Table laughed ✓":"Table laughed"}</button></div>
   <div class="bar">${ui.rev>0?'<button class="btn ghost small" id="prev">Back</button>':""}<button class="btn" id="next">${ui.rev<R.subs.length-1?"Next Reply":"Pick the winner"}</button></div>`;
 }
 function vPick(){
   const R=S.R;const head = S.tie?"Table vote":R.everybody?"On three, point":S.mode==="clash"?"Hands up":"Selector picks";
   const note = S.tie?"Tap the one with most hands. Still tied? Share the win.":R.everybody?"Point at your favourite that isn't yours. Tap the one with most fingers.":S.mode==="clash"?"Table votes with hands up. Tap the side with more hands.":"Tap the best one.";
-  const cards = R.subs.map((s,i)=>`<button class="card reply" data-win="${i}" style="min-height:0;padding-bottom:40px">${compose(R.chat,s.texts).replace(/<b class="fill">/g,'<b>')}<span class="tag">${ui.crowd[i]?"Crowd big up":"Pick"}</span></button>`).join("");
+  const cards = R.subs.map((s,i)=>`<button class="card reply" data-win="${i}" style="min-height:0;padding-bottom:40px">${compose(R.chat,s.texts).replace(/<b class="fill">/g,'<b>')}<span class="tag">${ui.crowd[i]?"Table laughed":"Pick"}</span></button>`).join("");
   return `${top(head)}<div class="stage" style="justify-content:flex-start"><p class="muted">${note}</p>
   <div class="${S.mode==="clash"&&!S.tie?"clash":"list"}">${cards}</div></div>
   ${S.tie?'<div class="bar"><button class="btn ghost" id="share">Share the win</button></div>':""}`;
@@ -330,6 +398,21 @@ function standings(){
   const hi = list[0].score;
   return `<div class="score">${list.map(p=>`<div class="${p.score===hi&&hi>0?"lead":""}"><span>${esc(p.name)}</span><span>${p.score}</span></div>`).join("")}</div>`;
 }
+function oneRecap(){
+  const won=S.log.map(l=>plain(l.chat,l.t||[l.reply||"(written)"]));
+  const laughs=[].concat(...S.log.map(l=>(l.ct||[]).map(t=>plain(l.chat,t))));
+  const never=Object.entries(S.liked||{}).filter(([t,w])=>w.length&&!(S.played||[]).includes(t)).sort((a,b)=>b[1].length-a[1].length).map(([t,w])=>[t,w.length]);
+  return {w:won,l:laughs.map(x=>[x,1]),n:never};
+}
+function recapHTML(rc,onePhone){
+  const sec=(title,empty,rows)=>`<h2>${title} · ${rows.length}</h2>${rows.length?`<div class="list">${rows.join("")}</div>`:`<p class="note">${empty}</p>`}`;
+  return `<div class="recap">${sec("Won",`No winners yet.`,rc.w.map(x=>`<div class="mini">${esc(x)}</div>`))}
+  ${sec("Got laughs",onePhone?"Nobody tapped Table laughed.":"Nobody tapped Funny on a Reply.",rc.l.map(([x,n])=>`<div class="mini">${esc(x)}${onePhone?"":`<small>${n} ${n===1?"laugh":"laughs"}</small>`}</div>`))}
+  ${sec("Liked but never played","No hand likes left over.",rc.n.map(([x,n])=>`<div class="mini">${esc(x)}<small>${n} ${n===1?"person":"people"} tapped Funny</small></div>`))}</div>`;
+}
+function recapLines(rc){
+  return ["","Won:"].concat(rc.w.map(x=>"- "+x),["","Got laughs:"],rc.l.map(([x,n])=>"- "+x+(n>1?" ("+n+" laughs)":"")),["","Liked but never played:"],rc.n.map(([x,n])=>"- ["+tier(x)+"] "+x+" ("+n+")"));
+}
 function vEnd(){
   const list=(S.mode==="granny"?S.teams:S.players);const hi=Math.max(...list.map(p=>p.score));const tops=list.filter(p=>p.score===hi);
   const head = S.shared?`Shared win: ${S.shared.map(esc).join(" and ")}`:tops.length===1?`${esc(tops[0].name)} takes it`:"It's a tie";
@@ -337,6 +420,7 @@ function vEnd(){
   const played = S.log.slice(-12);
   return `${top("Final")}<h1>${head}</h1>${standings()}
   ${canTie?'<p class="muted" style="margin-top:12px">Tied at the top. Settle it with one fresh card.</p>':""}
+  <h2>Playtest recap</h2>${recapHTML(oneRecap(),true)}
   <h2>Help tune the deck</h2><p class="note">Big up the cards that hit, bun the ones that died. Saved on this phone, then copy it to Nick.</p>
   <div class="list">${played.map(l=>[["c",l.chat],["r",l.reply]].map(([k,t])=>t===null?"":`<div class="mini ${k==="c"?"c":""}">${esc(t)}<div class="fb">${["up","bun"].map(v=>`<button data-fb="${esc(t)}" data-v="${v}" aria-pressed="${fb[t]&&fb[t].last===v}">${v==="up"?"Big up":"Bun it"}</button>`).join("")}</div></div>`).join("")).join("")}</div>
   <p class="note" id="copied" style="margin-top:10px"></p>
@@ -353,7 +437,7 @@ function bind(){
     app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{setup.mode=b.dataset.mode;store.set('cg-setup',setup);render()});
     app.querySelectorAll("[data-hand]").forEach(b=>b.onclick=()=>{setup.hand=+b.dataset.hand;store.set('cg-setup',setup);render()});
     app.querySelectorAll("[data-heat]").forEach(b=>b.onclick=()=>{setup.heat=b.dataset.heat;store.set('cg-setup',setup);render()});
-    app.querySelectorAll("[data-laps]").forEach(b=>b.onclick=()=>{setup.laps=+b.dataset.laps;store.set('cg-setup',setup);render()});
+    app.querySelectorAll("[data-rstep]").forEach(b=>b.onclick=()=>{setup.rounds=Math.min(oneMax(),Math.max(3,Math.min(setup.rounds,oneMax())+(+b.dataset.rstep)));store.set('cg-setup',setup);render()});
     app.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{setup.play=b.dataset.play;store.set('cg-setup',setup);render()});
     const me=document.getElementById("me");if(me)me.oninput=()=>{setup.me=me.value;store.set('cg-setup',setup)};
     const jc=document.getElementById("jcode");if(jc){jc.oninput=()=>{jc.value=jc.value.replace(/[^a-z0-9]/gi,"").slice(0,4).toUpperCase()};jc.onkeydown=e=>{if(e.key==="Enter")document.getElementById("join")?.click()}}
@@ -378,6 +462,11 @@ function bind(){
       render();
       if(a.hand[i]===DUPPY&&ui.sel.includes(i))document.getElementById("duppy")?.focus();
     });
+    app.querySelectorAll("[data-like]").forEach(b=>b.onclick=e=>{e.stopPropagation();buzz(6);
+      const t=a.hand[+b.dataset.like];if(!t||t===DUPPY)return;const l=S.liked[t]||(S.liked[t]=[]);const k=l.indexOf(a.name);
+      if(k>-1)l.splice(k,1);else l.push(a.name);if(!l.length)delete S.liked[t];
+      const on=k<0;b.setAttribute("aria-pressed",on);b.textContent=on?"Funny ✓":"Funny";
+    });
     const d=document.getElementById("duppy");
     if(d)d.oninput=()=>{const w=d.value.split(/\s+/).filter(Boolean);if(w.length>6)d.value=w.slice(0,6).join(" ");ui.duppy=d.value;document.getElementById("play").disabled=!(ui.sel.length===R.need&&ui.duppy.trim());const c=document.querySelector(".combo");if(c)c.innerHTML=compose(R.chat,ui.sel.map(i=>a.hand[i]===DUPPY?(ui.duppy.trim()||"…"):a.hand[i]))+'<span class="tag">Chat</span>'};
     on("pull",()=>{if(!a.pull)return;ui.swap=!ui.swap;render()});
@@ -388,7 +477,7 @@ function bind(){
       a.hand=a.hand.concat(draw((S.mode==="granny"?S.hand+3:S.hand)-a.hand.length));
       ui={sel:[],swap:false,duppy:"",rev:0,crowd:{}};
       R.cur++;
-      if(R.cur<R.order.length)S.screen="pass";else{R.subs=shuffle(R.subs);S.read=S.read||{clean:0,cheeky:0,raw:0,own:0};R.subs.forEach(s=>s.cards.forEach(c=>{S.read[c===DUPPY?"own":tier(c)]++}));S.screen="toSel"}
+      if(R.cur<R.order.length)S.screen="pass";else{R.subs.forEach(s=>s.cards.forEach(c=>{if(c!==DUPPY&&!S.played.includes(c))S.played.push(c)}));R.subs=shuffle(R.subs);S.read=S.read||{clean:0,cheeky:0,raw:0,own:0};R.subs.forEach(s=>s.cards.forEach(c=>{S.read[c===DUPPY?"own":tier(c)]++}));S.screen="toSel"}
       render();
     });
   }
@@ -397,12 +486,12 @@ function bind(){
     on("next",()=>{if(ui.rev<R.subs.length-1)ui.rev++;else S.screen="pick";render()});
     on("prev",()=>{ui.rev--;render()});
     const fc=app.querySelector(".card.flip");if(fc){fc.style.cursor="pointer";fc.onclick=()=>document.getElementById("next")?.click()}
-    app.querySelectorAll("[data-crowd]").forEach(b=>b.onclick=()=>{const k=+b.dataset.crowd;ui.crowd[k]=!ui.crowd[k];b.setAttribute("aria-pressed",ui.crowd[k])});
+    app.querySelectorAll("[data-crowd]").forEach(b=>b.onclick=()=>{const k=+b.dataset.crowd;ui.crowd[k]=!ui.crowd[k];b.setAttribute("aria-pressed",ui.crowd[k]);b.textContent=ui.crowd[k]?"Table laughed ✓":"Table laughed"});
   }
   if(S.screen==="pick"){
     app.querySelectorAll("[data-win]").forEach(b=>b.onclick=()=>{buzz([12,40,20]);
       R.win=+b.dataset.win;const w=R.subs[R.win];actor(w.p).score++;
-      S.log.push({chat:R.chat,reply:w.cards.every(c=>c!==DUPPY)?w.texts.join(" / "):null,crowd:Object.keys(ui.crowd).filter(k=>ui.crowd[k]).map(k=>R.subs[k].texts.join(" / "))});
+      S.log.push({chat:R.chat,reply:w.cards.every(c=>c!==DUPPY)?w.texts.join(" / "):null,t:w.texts,crowd:Object.keys(ui.crowd).filter(k=>ui.crowd[k]).map(k=>R.subs[k].texts.join(" / ")),ct:Object.keys(ui.crowd).filter(k=>ui.crowd[k]).map(k=>R.subs[k].texts)});
       S.screen="won";render();confetti();
     });
     on("share",()=>{S.shared=S.tie.map(i=>S.players[i].name);S.tie=null;S.tieDone=true;S.screen="end";render()});
@@ -418,7 +507,7 @@ function bind(){
     on("again",()=>{S=null;render()});
     on("tie",()=>{const hi=Math.max(...S.players.map(p=>p.score));S.tie=S.players.map((p,i)=>p.score===hi?i:-1).filter(i=>i>-1);startRound()});
     on("copy",()=>{
-      const lines=["Card game playtest notes","Mode: "+({yaad:"Yaad Style",clash:"Sound Clash",granny:"Granny Rules"}[S.mode])+", heat "+({family:"Family",mixed:"Mixed",dark:"After Dark"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")+(l.crowd.length?"  (crowd big up: "+l.crowd.join("; ")+")":"")),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
+      const lines=["Card game playtest notes","Mode: "+({yaad:"Yaad Style",clash:"Sound Clash",granny:"Granny Rules"}[S.mode])+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")+(l.crowd.length?"  (table laughed: "+l.crowd.join("; ")+")":"")),recapLines(oneRecap()),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
       const txt=lines.join("\n"),out=document.getElementById("copied");
       navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied. Paste it to Nick."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot of this screen instead."});
     });
@@ -427,7 +516,7 @@ function bind(){
 function alertNote(t){let n=document.getElementById("warn");if(!n){app.querySelector(".bar").insertAdjacentHTML("beforebegin",'<p class="note" id="warn" role="alert"></p>');n=document.getElementById("warn")}n.textContent=t}
 function confetti(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const cols=["#ffc72c","#0a6b43","#101410","#fffdf6"];
+  const cols=["#f2b705","#0a7a4a","#111311","#d9a300"];
   for(let i=0;i<40;i++){const c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%4];c.style.animationDuration=(1.4+Math.random()*1.4)+"s";c.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
 }
 /* ===== Phone mode: everyone plays from their own phone =====
@@ -494,20 +583,24 @@ const getRoom=()=>roomP||(roomP=Promise.resolve(typeof mqtt!=="undefined"?relayR
 
 let M=null, H=null, hb=null;
 const mui=()=>({sel:[],own:"",swap:false,rev:0,sent:null,picked:null,conf:-1,pullSent:false});
+const CALLHOSTS=/^(call\.whatsapp\.com|chat\.whatsapp\.com|wa\.me|facetime\.apple\.com|meet\.google\.com|([a-z0-9-]+\.)?zoom\.us)$/;
+const callOK=u=>{try{const x=new URL(String(u||"").trim());return x.protocol==="https:"&&!x.username&&!x.password&&!x.port&&CALLHOSTS.test(x.hostname)&&x.href.length<400?x.href:null}catch(e){return null}};
+const callBtn=d=>{const u=d&&d.ph!=="end"?callOK(d.call):null;return u?`<a class="callbtn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Join call</a>`:""};
+const phoneMax=()=>H?maxRounds(H.heat,"yaad",Math.max(3,H.players.length),H.hand,true):10;
 function mkCode(){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 
 /* ---- host side ---- */
 function hostSave(){store.set('cg-host',H)}
-function hdraw(n){const out=[];for(let i=0;i<n;i++){if(!H.rdeck.length)H.rdeck=shuffle(HIDX[H.heat].r.concat(H.heat==="family"?[]:[-1,-1,-1,-1,-1]));out.push(H.rdeck.pop())}return out}
+function hdraw(n){const out=[];for(let i=0;i<n;i++){if(!H.rdeck.length){const held=new Set([].concat(out,...Object.values(H.hands||{})));H.rdeck=shuffle(HIDX[H.heat].r.filter(c=>!held.has(c)).concat(H.heat==="family"?[]:[-1,-1,-1,-1,-1]))}out.push(H.rdeck.pop())}return out}
 function hchat(){const ok=i=>!EVERYBODY.includes(CH[i]);if(!H.cdeck.length)H.cdeck=shuffle(HIDX[H.heat].c.filter(ok));return H.cdeck.pop()}
 function pub(){
   const judging=H.phase==="judge"||H.phase==="won";
-  return {code:H.code,ep:H.epoch,ver:H.ver,dv:DV,ph:H.phase,r:H.round,t:H.total||0,heat:H.heat,host:myPid,
+  return {code:H.code,ep:H.epoch,ver:H.ver,dv:DV,ph:H.phase,r:H.round,t:H.phase==="lobby"?Math.min(H.rounds||10,phoneMax()):(H.total||0),mx:H.phase==="lobby"?phoneMax():0,heat:H.heat,host:myPid,call:H.phase==="end"?null:callOK(H.call),
     sel:H.sel||null,c:H.chat==null?null:H.chat,n:H.need||1,
     pl:H.players.map(p=>[p.pid,p.name,p.score,p.pull]),rj:H.rej||[],h:H.phase==="lobby"?{}:H.hands,
     in:(H.subs||[]).map(s=>s.pid),ex:H.expect||[],
     sb:judging?H.order.map(i=>({c:H.subs[i].cards,o:H.subs[i].own})):[],
-    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null};
+    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null,rc:H.phase==="end"?hRecap():null};
 }
 function send(){
   if(!H||!M)return;H.ver++;hostSave();
@@ -516,10 +609,35 @@ function send(){
 }
 function hStart(){
   if(H.players.length<3)return;
-  H.cdeck=[];H.rdeck=[];H.round=0;H.total=H.players.length*H.laps;H.log=[];H.read={clean:0,cheeky:0,raw:0,own:0};
+  hFbReset();H.cdeck=[];H.rdeck=[];H.round=0;H.total=Math.min(H.rounds||10,phoneMax());H.log=[];H.read={clean:0,cheeky:0,raw:0,own:0};
   H.players.forEach(p=>{p.score=0;p.pull=1});
   H.hands={};H.players.forEach(p=>H.hands[p.pid]=hdraw(H.hand));
   hRound();
+}
+function hFbReset(){H.fbh={};H.fbl={};H.fbt={};H.played=[]}
+function hLike(pid,lk){
+  if(!lk||typeof lk!=="object"||lk.ep!==H.epoch||!H.fbh)return false;
+  if(!H.players.some(p=>p.pid===pid))return false;
+  let ch=false;
+  const hh=[...new Set((Array.isArray(lk.h)?lk.h:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<RP.length))].slice(0,80);
+  if(JSON.stringify(H.fbh[pid]||[])!==JSON.stringify(hh)){if(hh.length)H.fbh[pid]=hh;else delete H.fbh[pid];ch=true}
+  if(lk.r===H.round&&(H.phase==="judge"||H.phase==="won")&&H.fbt[H.round]&&Array.isArray(lk.g)){
+    const g=[...new Set(lk.g.filter(i=>Number.isInteger(i)&&i>=0&&i<H.fbt[H.round].length))];
+    const cur=H.fbl[H.round]||(H.fbl[H.round]={});
+    if(JSON.stringify(cur[pid]||[])!==JSON.stringify(g)){if(g.length)cur[pid]=g;else delete cur[pid];ch=true}
+  }
+  if(ch)hostSave();
+  return ch;
+}
+function hRecap(){
+  if(!H.fbh)hFbReset();
+  const w=(H.log||[]).slice(-40).map(l=>plain(l.chat,l.t||[l.reply||"(written)"]));
+  const l=[];
+  Object.keys(H.fbt).forEach(r=>{const cnt={};Object.values(H.fbl[r]||{}).forEach(g=>g.forEach(i=>cnt[i]=(cnt[i]|0)+1));Object.entries(cnt).forEach(([i,n])=>{const t=H.fbt[r][i];if(t)l.push([t,n])})});
+  l.sort((a,b)=>b[1]-a[1]);
+  const cnt={};Object.values(H.fbh).forEach(h=>h.forEach(i=>{if(!H.played.includes(i))cnt[i]=(cnt[i]|0)+1}));
+  const n=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([i,k])=>[RP[i],k]);
+  return {w,l:l.slice(0,40),n};
 }
 function hRound(){
   const p=H.players[H.round%H.players.length];
@@ -544,15 +662,18 @@ function hJudge(){
   if(!H.subs.length)return;
   H.expect=H.subs.map(s=>s.pid);H.order=shuffle(H.subs.map((s,i)=>i));H.phase="judge";
   H.subs.forEach(s=>s.cards.forEach(c=>{H.read[c===-1?"own":tier(RP[c])]++}));
+  if(!H.fbh)hFbReset();
+  H.subs.forEach(s=>s.cards.forEach(c=>{if(c!==-1&&!H.played.includes(c))H.played.push(c)}));
+  H.fbt[H.round]=H.order.map(i=>{const s=H.subs[i];return plain(CH[H.chat],s.cards.map(c=>rtext(c,s.o)))});
   send();
 }
 function hWin(i){
   if(H.phase!=="judge"||!(i>=0&&i<H.order.length))return;
   H.win=i;const s=H.subs[H.order[i]];const p=H.players.find(x=>x.pid===s.pid);if(p)p.score++;
-  H.log.push({chat:CH[H.chat],reply:s.cards.includes(-1)?null:s.cards.map(c=>RP[c]).join(" / ")});
+  H.log.push({chat:CH[H.chat],reply:s.cards.includes(-1)?null:s.cards.map(c=>RP[c]).join(" / "),t:s.cards.map(c=>rtext(c,s.o))});
   H.phase="won";send();
 }
-function hNext(){if(H.phase!=="won")return;H.round++;if(H.round>=H.total){H.phase="end";send()}else hRound()}
+function hNext(){if(H.phase!=="won")return;H.round++;if(H.round>=H.total){H.phase="end";H.call=null;send()}else hRound()}
 function hPull(pid,card){
   const p=H.players.find(x=>x.pid===pid);const hand=H.hands[pid];
   if(!p||!p.pull||!hand||H.phase!=="play")return;const k=hand.indexOf(card);if(k<0)return;
@@ -578,6 +699,7 @@ function hostPeers(ch){
       const k=sub.k|0;H.rej=(H.rej||[]).filter(x=>x[0]!==pid);
       if(!hTake(pid,sub.c,sub.o)){H.rej.push([pid,k]);changed=true}
     }
+    if(pr.lk&&hLike(pid,pr.lk)&&H.phase==="end")changed=true;
     const pk=pr.pick;
     if(pk&&pk.ep===H.epoch&&pk.r===H.round&&H.phase==="judge"&&pid===H.sel)hWin(pk.i);
   }
@@ -615,8 +737,21 @@ async function connect(role,code){
   render();
 }
 function onState(d){applyState(d)}
+function lkFor(d){
+  if(!M.lk||M.lk.ep!==d.ep){const s=store.get('cg-lk',null);M.lk=s&&s.ep===d.ep&&s.code===M.code&&Array.isArray(s.h)&&Array.isArray(s.g)?s:{ep:d.ep,code:M.code,h:[],r:-1,g:[]}}
+  if(d.ph==="lobby"&&(M.lk.h.length||M.lk.g.length)){M.lk={ep:d.ep,code:M.code,h:[],r:-1,g:[]};sendLk(false)}
+  return M.lk;
+}
+function sendLk(doRender){
+  store.set('cg-lk',M.lk);
+  const o={ep:M.lk.ep,h:M.lk.h.slice(0,80),r:M.lk.r,g:M.lk.g.slice(0,20)};
+  if(M.role==="host"&&H){if(hLike(myPid,o)&&H.phase==="end")send()}
+  else if(M.rm)M.rm.presence({lk:o}).catch(()=>{});
+  if(doRender)render();
+}
+function lolOn(d,i){const lk=lkFor(d);return lk.r===d.r&&lk.g.includes(i)}
 function applyState(d){
-  const prev=M.st;M.st=d;
+  const prev=M.st;M.st=d;lkFor(d);
   if(!prev||prev.r!==d.r||prev.ph!==d.ph||prev.ep!==d.ep){
     const keep=M.ui.conf;M.ui=mui();M.ui.conf=keep;
     if(M.rm)M.rm.presence(M.role==="host"?{rev:null}:{sub:null,pick:null,rev:null,pull:null}).catch(()=>{});
@@ -626,13 +761,13 @@ function applyState(d){
 }
 function hostGame(){
   const me=clean(setup.me,16);if(!me){alertNote("Add your name first.");return}
-  H={code:mkCode(),epoch:Date.now(),ver:0,heat:setup.heat,hand:setup.hand,laps:setup.laps,players:[{pid:myPid,name:me,score:0,pull:1}],phase:"lobby",round:0,hands:{},subs:[],order:[],expect:[],cdeck:[],rdeck:[],log:[],read:{clean:0,cheeky:0,raw:0,own:0}};
+  H={code:mkCode(),epoch:Date.now(),ver:0,heat:setup.heat,hand:setup.hand,laps:setup.laps,rounds:setup.rounds,call:null,players:[{pid:myPid,name:me,score:0,pull:1}],phase:"lobby",round:0,hands:{},subs:[],order:[],expect:[],cdeck:[],rdeck:[],log:[],read:{clean:0,cheeky:0,raw:0,own:0},fbh:{},fbl:{},fbt:{},played:[]};
   hostSave();connect("host",H.code);
 }
 function resumeHost(){const h=store.get('cg-host',null);if(!h||!h.code)return;H=h;connect("host",H.code)}
 function leaveGame(){
   clearInterval(hb);
-  if(M&&M.rm){M.rm.presence({code:null,sub:null,pick:null}).catch(()=>{});if(M.rm!==M.lobby&&M.rm.leave)M.rm.leave().catch(()=>{})}
+  if(M&&M.rm){M.rm.presence({code:null,sub:null,pick:null,lk:null}).catch(()=>{});if(M.rm!==M.lobby&&M.rm.leave)M.rm.leave().catch(()=>{})}
   if(M&&M.role==="host"&&H&&(H.phase==="end"||H.phase==="lobby"))store.set('cg-host',null);
   M=null;H=null;render();
 }
@@ -652,7 +787,7 @@ function act(kind,payload){
 
 /* ---- views ---- */
 const nameOf=(d,pid)=>{const p=d.pl.find(x=>x[0]===pid);return p?p[1]:"Someone"};
-function mTop(right){const d=M.st;return `<div class="top"><span class="brand">Big Up</span><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>Room ${esc((M.code||"").toUpperCase())}${right?` · ${right}`:""}</span></div>`}
+function mTop(right){const d=M.st;return `<div class="top"><span class="brand">Big Up</span>${callBtn(d)}<span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>Room ${esc((M.code||"").toUpperCase())}${right?` · ${right}`:""}</span></div>`}
 function roster(d,mark){return `<div class="roster">${d.pl.map(p=>`<span class="tagp ${mark&&mark(p[0])?"done":""} ${p[0]===myPid?"me":""}">${esc(p[1])}${p[0]===d.host?" · host":""}</span>`).join("")}</div>`}
 function hostBar(extra){return M.role==="host"?extra:""}
 function vM(){
@@ -677,7 +812,8 @@ function vMLobby(d,inGame){
   <div class="handoff" style="flex:0;padding:10px 0"><div class="note">${host?"Tell the table to join with":"You're in room"}</div><div class="who code">${esc(d.code.toUpperCase())}</div>
   <p class="muted">${host?"Everyone opens this same page, taps Everyone's phones, then Join.":inGame?`You're in. ${esc(nameOf(d,d.host))} deals when everyone's here.`:"Joining…"}</p></div>
   <div class="panel"><h2 style="margin-top:0">At the table · ${d.pl.length}</h2>${host?`<div class="list">${d.pl.map(p=>`<div class="mini row" style="justify-content:space-between">${esc(p[1])}${p[0]===myPid?" (you)":`<button class="x" style="color:inherit;min-height:36px;min-width:36px" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`}</div>`).join("")}</div>`:roster(d)}</div>
-  <p class="note">${{family:"Family",mixed:"Mixed",dark:"After Dark"}[d.heat]} heat · Yaad Style · Selector moves round the table</p></div>
+  <p class="note">${{family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[d.heat]} · ${d.t||""} rounds · Selector moves round the table</p>${host?`<div class="row" style="margin-top:10px"><span style="font-weight:700;min-width:6.5em">Rounds</span><div class="stepper"><button class="chip" data-hround="-1" aria-label="Fewer rounds">−</button><b aria-live="polite">${d.t}</b><button class="chip" data-hround="1" aria-label="More rounds">+</button></div></div><p class="note" style="margin:6px 0 0">Up to ${d.mx} rounds for ${Math.max(3,d.pl.length)} players before any card comes back.</p>`:""}</div>
+  ${host?`<div class="panel"><h2 style="margin-top:0">Call link <small class="muted">optional</small></h2><div class="join"><input type="url" id="hcall" placeholder="Paste a WhatsApp or FaceTime link" value="${esc(M.callDraft!=null?M.callDraft:(d.call||""))}" autocomplete="off" aria-label="Call link"><button class="btn small" id="hcallset">${d.call?"Update":"Add"}</button></div><p class="note" id="hcallnote" style="margin:8px 0 0">${d.call?"Everyone sees a Join call button. It only opens when they tap it.":"For family joining from somewhere else. The game works the same without it."}</p>${d.call?`<button class="btn ghost small" id="hcallclear" style="margin-top:8px">Remove link</button>`:""}</div>`:d.call&&callOK(d.call)?`<div class="panel"><p class="note" style="margin:0">On the call? Tap Join call at the top. Your hand stays here when you come back.</p></div>`:""}
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button>${host?`<button class="btn" id="hstart" ${d.pl.length<3?"disabled":""}>${d.pl.length<3?`Need ${3-d.pl.length} more`:"Deal"}</button>`:""}</div>`;
 }
 function vMPlay(d){
@@ -705,8 +841,8 @@ function vMPlay(d){
   return `${mTop(prog)}<div class="stage" style="justify-content:flex-start">
   <div class="note">${esc(nameOf(d,d.sel))} is the Selector</div>
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px">${ui.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span></div>
-  <div class="note">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":swapping?"Swapping your card…":ui.swap?"Tap the card you want to swap.":d.n>1?`Pick ${d.n} in order.`:"Tap a Reply. Swipe for more."}</div>
-  <div class="hand deal ${ui.swap?"swap":""}">${hand.map((c,i)=>{const k=ui.sel.indexOf(i);return `<button class="card reply ${c===-1?"duppy":""} ${k>-1?"sel":""}" data-mcard="${i}" style="animation-delay:${i*45}ms">${c===-1?"Duppy. Write your own Reply, six words max.":esc(RP[c]||"")}<span class="tag">${c===-1?"Duppy":"Reply"}</span>${k>-1&&d.n>1?`<span class="num">${k+1}</span>`:""}</button>`}).join("")}</div>
+  <div class="note">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":swapping?"Swapping your card…":ui.swap?"Tap the card you want to swap.":d.n>1?`Pick ${d.n} in order.`:"Tap a Reply. Swipe for more."} Tap Funny on any card that makes you laugh.</div>
+  <div class="hand deal ${ui.swap?"swap":""}">${hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===-1?"duppy":""} ${k>-1?"sel":""}" data-mcard="${i}" style="animation-delay:${i*45}ms">${c===-1?"Duppy. Write your own Reply, six words max.":esc(RP[c]||"")}<span class="tag">${c===-1?"Duppy":"Reply"}</span>${k>-1&&d.n>1?`<span class="num">${k+1}</span>`:""}</button>`;return c===-1?card:`<div class="hc">${card}${lolBtn(`data-mlike="${c}"`,lkFor(d).h.includes(c))}</div>`}).join("")}</div>
   ${hasDuppy?`<input type="text" id="mown" maxlength="60" placeholder="Your Reply, six words max" value="${esc(ui.own)}" aria-label="Your own Reply">`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="mpull" ${pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${pull?"":" used"}`}</button><button class="btn" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`;
@@ -727,14 +863,14 @@ function vMJudge(d){
     }
     const s=d.sb[M.ui.rev];
     return `${mTop(`Reply ${M.ui.rev+1} of ${n}`)}<div class="stage"><div class="note">Read it out loud</div>
-    <div class="card combo flip" data-k="${M.ui.rev}">${compose(chat,subTexts(s))}<span class="tag">Chat + Reply</span></div></div>
+    <div class="card combo flip" data-k="${M.ui.rev}">${compose(chat,subTexts(s))}<span class="tag">Chat + Reply</span></div><div class="lolrow">${lolBtn(`data-mlol="${M.ui.rev}"`,lolOn(d,M.ui.rev))}</div></div>
     <div class="bar">${M.ui.rev>0?'<button class="btn ghost small" id="mprev">Back</button>':""}<button class="btn" id="mnext">${M.ui.rev<n-1?"Next Reply":"Pick the winner"}</button></div>`;
   }
   const i=selRev(d);
-  if(i>=n)return `${mTop("Picking")}<div class="stage" style="justify-content:flex-start"><div><div class="note">${esc(nameOf(d,d.sel))} is picking</div></div><div class="list">${d.sb.map(s=>`<div class="mini">${compose(chat,subTexts(s)).replace(/<b class="fill">/g,'<b>')}</div>`).join("")}</div></div>`;
+  if(i>=n)return `${mTop("Picking")}<div class="stage" style="justify-content:flex-start"><div><div class="note">${esc(nameOf(d,d.sel))} is picking</div></div><div class="list">${d.sb.map((s,k)=>`<div class="mini">${compose(chat,subTexts(s)).replace(/<b class="fill">/g,'<b>')}<div>${lolBtn(`data-mlol="${k}"`,lolOn(d,k))}</div></div>`).join("")}</div></div>`;
   const s=d.sb[i];
   return `${mTop(`Reply ${i+1} of ${n}`)}<div class="stage"><div class="note">${esc(nameOf(d,d.sel))} is reading</div>
-  <div class="card combo flip" data-k="${i}">${compose(chat,subTexts(s))}<span class="tag">Chat + Reply</span></div></div>`;
+  <div class="card combo flip" data-k="${i}">${compose(chat,subTexts(s))}<span class="tag">Chat + Reply</span></div><div class="lolrow">${lolBtn(`data-mlol="${i}"`,lolOn(d,i))}</div></div>`;
 }
 function vMWon(d){
   const s=d.sb[d.w],chat=CH[d.c];
@@ -751,6 +887,7 @@ function vMEnd(d){
   const hi=Math.max(...d.pl.map(p=>p[2]));const tops=d.pl.filter(p=>p[2]===hi);
   const head=tops.length===1?`${esc(tops[0][1])} takes it`:`Shared win: ${tops.map(p=>esc(p[1])).join(" and ")}`;
   return `${mTop("Final")}<h1>${head}</h1>${mStand(d)}
+  ${d.rc?`<h2>Playtest recap</h2>${recapHTML(d.rc,false)}`:""}
   ${M.role==="host"?'<p class="note" id="copied" style="margin-top:12px"></p>':""}
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn ghost small" id="hcopy">Copy notes</button><button class="btn" id="hagain">Play again</button>':""}</div>`;
 }
@@ -759,10 +896,10 @@ function bindM(){
   on("mleave",leaveGame);
   const d=M.st;if(!d)return;
   if(M.role==="host"){
-    on("hstart",()=>{buzz(10);hStart()});on("hcard",hNewCard);on("hgo",hJudge);on("hnext",hNext);
-    on("hagain",()=>{H.phase="lobby";H.players.forEach(p=>{p.score=0;p.pull=1});send()});
+    on("hstart",()=>{buzz(10);hStart()});app.querySelectorAll("[data-hround]").forEach(b=>b.onclick=()=>{H.rounds=Math.min(phoneMax(),Math.max(1,Math.min(H.rounds||10,phoneMax())+(+b.dataset.hround)));setup.rounds=H.rounds;store.set('cg-setup',setup);send()});on("hcallset",()=>{const el=document.getElementById("hcall");const v=el?el.value.trim():"";const u=callOK(v);M.callDraft=null;if(v&&!u){M.callDraft=v;const n=document.getElementById("hcallnote");if(n)n.textContent="That link won\u2019t work here. Use a WhatsApp, FaceTime, Google Meet or Zoom call link that starts with https.";return}H.call=u;send()});on("hcallclear",()=>{H.call=null;send()});{const el=document.getElementById("hcall");if(el)el.oninput=()=>{M.callDraft=el.value};}on("hcard",hNewCard);on("hgo",hJudge);on("hnext",hNext);
+    on("hagain",()=>{hFbReset();H.phase="lobby";H.players.forEach(p=>{p.score=0;p.pull=1});send()});
     app.querySelectorAll("[data-kick]").forEach(b=>b.onclick=()=>hostKick(b.dataset.kick));
-    on("hcopy",()=>{const r=H.read;const txt=["Card game playtest notes (phone play)","Heat "+({family:"Family",mixed:"Mixed",dark:"After Dark"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]"))).join("\n");const out=document.getElementById("copied");navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot instead."})});
+    on("hcopy",()=>{const r=H.read;const txt=["Card game playtest notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.map(l=>"- "+l.chat.replace(/___/g,"[ "+(l.reply||"Duppy")+" ]")),recapLines(hRecap())).join("\n");const out=document.getElementById("copied");navigator.clipboard.writeText(txt).then(()=>{out.textContent="Copied."}).catch(()=>{out.textContent="Copy didn't work here. Take a screenshot instead."})});
   }
   if(d.ph==="play"){
     const hand=d.h[myPid]||[];const ui=M.ui;
@@ -790,6 +927,14 @@ function bindM(){
     const fc=app.querySelector(".card.flip");if(fc){fc.style.cursor="pointer";fc.onclick=()=>document.getElementById("mnext")?.click()}
     app.querySelectorAll("[data-mwin]").forEach(b=>b.onclick=()=>{if(M.ui.picked!=null)return;M.ui.picked=+b.dataset.mwin;buzz([12,40,20]);act("pick",{i:+b.dataset.mwin})});
   }
+  app.querySelectorAll("[data-mlike]").forEach(b=>b.onclick=e=>{e.stopPropagation();buzz(6);
+    const c=+b.dataset.mlike,lk=lkFor(d);const k=lk.h.indexOf(c);if(k>-1)lk.h.splice(k,1);else{lk.h.push(c);if(lk.h.length>80)lk.h.shift()}
+    const on=k<0;b.setAttribute("aria-pressed",on);b.textContent=on?"Funny ✓":"Funny";sendLk(false);
+  });
+  app.querySelectorAll("[data-mlol]").forEach(b=>b.onclick=e=>{e.stopPropagation();buzz(6);
+    const i=+b.dataset.mlol,lk=lkFor(d);if(lk.r!==d.r){lk.r=d.r;lk.g=[]}const k=lk.g.indexOf(i);if(k>-1)lk.g.splice(k,1);else lk.g.push(i);
+    const on=k<0;b.setAttribute("aria-pressed",on);b.textContent=on?"Funny ✓":"Funny";sendLk(false);
+  });
   if(d.ph==="won"&&M.ui.conf!==d.r){M.ui.conf=d.r;confetti();if(d.wp===myPid)buzz([30,60,30,60,60])}
 }
 function mKey(){const d=M&&M.st;if(!d)return "m-wait";
