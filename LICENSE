@@ -1,0 +1,12 @@
+Copyright (c) 2026 Nicholas Stamp. All rights reserved.
+
+This repository, including the game design, rules, card text, artwork and
+code, is the property of Nicholas Stamp. No part of it may be copied,
+reproduced, modified, distributed, published or used to make other works,
+in whole or in part, without prior written permission from Nicholas Stamp.
+
+You may open the published game page in a web browser to play it.
+No other rights are granted.
+
+Third-party code: the page includes the MQTT.js library, which is
+MIT-licensed by its own authors and is not covered by the notice above.
