@@ -1,2 +1,5 @@
-# big-up
-Big Up, a Jamaican party card game
+# Big Up
+
+An original Jamaican fill-in-the-blank party card game. Open the page on every phone, one person hosts and gets a room code, everyone else joins with it.
+
+No sign-in needed. Moves pass through a free public relay, so anyone with the room code can join.
