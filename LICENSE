@@ -8,5 +8,6 @@ in whole or in part, without prior written permission from Nicholas Stamp.
 You may open the published game page in a web browser to play it.
 No other rights are granted.
 
-Third-party code: the page includes the MQTT.js library, which is
-MIT-licensed by its own authors and is not covered by the notice above.
+Third-party code and fonts: the page includes the MQTT.js library (MIT) and
+the Bungee and Inter fonts (SIL Open Font License), each under its own
+authors' licence and not covered by the notice above.
