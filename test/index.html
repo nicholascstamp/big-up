@@ -137,6 +137,9 @@ input[type=text]{font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display","Se
 .fan .r2{left:18%;top:128px;transform:rotate(-1deg);min-height:110px}
 #app.enter>*{animation:enter .32s cubic-bezier(.2,.8,.2,1) both}
 #app.enter>*:nth-child(2){animation-delay:.04s}#app.enter>*:nth-child(3){animation-delay:.08s}
+/* Deal (Dec 5 fix): each Reply is thrown in from the left with a spin, one after another, so the deal reads on every hand */
+.hand.deal .reply{animation:dealin .58s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes dealin{0%{opacity:0;translate:-110vw 22px;rotate:-26deg;scale:.72}45%{opacity:1}100%{opacity:1;translate:none;rotate:none;scale:none}}
 #app.still .deal .reply,#app.still .deal .chat,#app.still .deal.card{animation:none}
 #app.still .fan .card{animation:bob 6s ease-in-out infinite}
 #app.still .swap .reply{animation:wiggle .5s infinite alternate}
@@ -745,7 +748,7 @@ function vHand(){
   return `${top(esc(a.name))}<div class="stage" style="justify-content:flex-start">
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${(S.qliked&&S.qliked[R.chat]||[]).length?LK:""}</div><button class="sronly" data-mf-q aria-label="Mark funny: the question">Mark funny</button>
   ${S.round===0?TESTNOTE:""}<div class="note">${ui.swap?"Tap the card you want to swap.":R.need>1?`Pick ${R.need} in order.`:"Tap a Reply. Swipe for more."} Hold any card that makes you laugh.</div>
-  <div class="hand deal ${ui.swap?"swap":""}">${a.hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===DUPPY?"duppy":""} ${k>-1?"sel":""}" data-card="${i}" style="animation-delay:${i*60}ms">${c===DUPPY?"Blank card. Write your own Reply, ten words max.":esc(c)}<span class="tag">${c===DUPPY?"Blank":"Reply"}</span>${k>-1&&R.need>1?`<span class="num">${k+1}</span>`:""}${c!==DUPPY&&(S.liked[c]||[]).includes(a.name)?LK:""}</button>`;return c===DUPPY?card:`<div class="hc">${card}<button class="sronly" data-mf-hand="${i}" aria-label="Mark funny: ${esc(c)}">Mark funny</button></div>`}).join("")}</div>
+  <div class="hand deal ${ui.swap?"swap":""}">${a.hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===DUPPY?"duppy":""} ${k>-1?"sel":""}" data-card="${i}" style="animation-delay:${120+i*80}ms">${c===DUPPY?"Blank card. Write your own Reply, ten words max.":esc(c)}<span class="tag">${c===DUPPY?"Blank":"Reply"}</span>${k>-1&&R.need>1?`<span class="num">${k+1}</span>`:""}${c!==DUPPY&&(S.liked[c]||[]).includes(a.name)?LK:""}</button>`;return c===DUPPY?card:`<div class="hc">${card}<button class="sronly" data-mf-hand="${i}" aria-label="Mark funny: ${esc(c)}">Mark funny</button></div>`}).join("")}</div>
   ${hasDuppy?`<input type="text" id="duppy" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.duppy)}" aria-label="Your own Reply"><label class="nosave"><input type="checkbox" id="dns" ${ui.dns?"checked":""}> Don’t save my card to Nick’s sheet</label>`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="pull" ${a.pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${a.pull?"":" used"}`}</button><button class="btn" id="play" ${ready?"":"disabled"}>Play it</button></div>`;
@@ -1196,7 +1199,7 @@ function sfxFlick(dir){const a=fx();if(!a)return;
   if(dir>0){noise(a,{dur:.24,f:500,f2:3800,q:1.2,pk:.75,att:.01});tone(a,{f:520,f2:1150,type:"sine",dur:.14,pk:.22})}
   else{noise(a,{dur:.24,f:3200,f2:420,q:1.2,pk:.7,att:.01});tone(a,{f:320,f2:140,type:"triangle",dur:.16,pk:.32})}}
 function sfxUndo(){const a=fx();if(!a)return;noise(a,{dur:.22,f:3200,f2:600,q:1,pk:.55,att:.14});tone(a,{f:900,f2:450,type:"sine",dur:.22,pk:.22,att:.12})}
-function sfxDeal(n){const a=fx();if(!a)return;n=Math.max(3,Math.min(n||7,10));for(let k=0;k<n;k++){noise(a,{t:k*.055,dur:.04,f:2400+Math.random()*1400,q:1.6,pk:.45});tone(a,{t:k*.055,f:900+k*40,type:"triangle",dur:.03,pk:.08})}}
+function sfxDeal(n){const a=fx();if(!a)return;n=Math.max(3,Math.min(n||7,10));for(let k=0;k<n;k++){noise(a,{t:.12+k*.08,dur:.04,f:2400+Math.random()*1400,q:1.6,pk:.45});tone(a,{t:.12+k*.08,f:900+k*40,type:"triangle",dur:.03,pk:.08})}}
 function sfxPop(){const a=fx();if(!a)return;tone(a,{f:420,f2:1300,glide:.07,type:"sine",dur:.13,pk:.55});tone(a,{t:.06,f:1760,type:"triangle",dur:.09,pk:.25})}
 function sfxJoin(){const a=fx();if(!a)return;tone(a,{f:783.99,type:"triangle",dur:.2,pk:.35});tone(a,{t:.1,f:1174.66,type:"triangle",dur:.32,pk:.35})}
 function sfxShutter(){const a=fx();if(!a)return;noise(a,{dur:.05,f:3600,q:1,pk:.7});noise(a,{t:.08,dur:.06,f:2400,q:1,pk:.6})}
@@ -1785,7 +1788,7 @@ function vMPlay(d){
   <div class="note">${esc(nameOf(d,d.sel))} is the Selector</div>
   <div class="card ${ui.sel.length?"combo":"chat"}" style="min-height:150px" data-mq>${ui.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span>${lkFor(d).q===d.r?LK:""}</div><button class="sronly" data-mf-mq aria-label="Mark funny: the question">Mark funny</button>
   ${d.r===0?TESTNOTE:""}<div class="note">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":swapping?"Swapping your card…":ui.swap?"Tap the card you want to swap.":d.n>1?`Pick ${d.n} in order.`:"Tap a Reply. Swipe for more."} Hold any card that makes you laugh.</div>
-  <div class="hand deal ${ui.swap?"swap":""}">${hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===-1?"duppy":""} ${k>-1?"sel":""}" data-mcard="${i}" style="animation-delay:${i*60}ms">${c===-1?"Blank card. Write your own Reply, ten words max.":esc(RP[c]||"")}<span class="tag">${c===-1?"Blank":"Reply"}</span>${k>-1&&d.n>1?`<span class="num">${k+1}</span>`:""}${c!==-1&&lkFor(d).h.includes(c)?LK:""}</button>`;return c===-1?card:`<div class="hc">${card}<button class="sronly" data-mf-mhand="${c}" aria-label="Mark funny: ${esc(RP[c]||"")}">Mark funny</button></div>`}).join("")}</div>
+  <div class="hand deal ${ui.swap?"swap":""}">${hand.map((c,i)=>{const k=ui.sel.indexOf(i);const card=`<button class="card reply ${c===-1?"duppy":""} ${k>-1?"sel":""}" data-mcard="${i}" style="animation-delay:${120+i*80}ms">${c===-1?"Blank card. Write your own Reply, ten words max.":esc(RP[c]||"")}<span class="tag">${c===-1?"Blank":"Reply"}</span>${k>-1&&d.n>1?`<span class="num">${k+1}</span>`:""}${c!==-1&&lkFor(d).h.includes(c)?LK:""}</button>`;return c===-1?card:`<div class="hc">${card}<button class="sronly" data-mf-mhand="${c}" aria-label="Mark funny: ${esc(RP[c]||"")}">Mark funny</button></div>`}).join("")}</div>
   ${hasDuppy?`<input type="text" id="mown" maxlength="100" placeholder="Your Reply, ten words max" value="${esc(ui.own)}" aria-label="Your own Reply"><label class="nosave"><input type="checkbox" id="mns" ${ui.ns?"checked":""}> Don’t save my card to Nick’s sheet</label>`:""}
   </div>
   <div class="bar"><button class="btn ghost small" id="mpull" ${pull?"":"disabled"}>${ui.swap?"Cancel":`Pull up${pull?"":" used"}`}</button><button class="btn" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`;
